@@ -1,5 +1,11 @@
+/* Contagem regressiva do próximo lançamento, usada na página inicial e na página do produto.
+   A data vem de preSale.opensAt do livro em catalog.js (única fonte): o bloco [data-countdown]
+   indica o livro em data-countdown-product, e o script preenche o <time> da data. */
 (() => {
   'use strict';
+
+  // Mensagem exibida quando o prazo termina. A contagem nunca mostra valores negativos.
+  const FINISHED_MESSAGE = 'Chegou o dia da pré-venda!';
 
   const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
   const dateFormat = new Intl.DateTimeFormat('pt-BR', {
@@ -7,8 +13,14 @@
     timeZone: 'America/Sao_Paulo'
   });
 
+  const catalog = Array.isArray(window.INSOMNIA_CATALOG) ? window.INSOMNIA_CATALOG : [];
+
   const countdowns = Array.from(document.querySelectorAll('[data-countdown]'), (section) => {
-    const date = section.querySelector('time[datetime]');
+    const date = section.querySelector('time');
+    const preSale = catalog.find((book) => book.slug === section.dataset.countdownProduct)?.preSale;
+    if (date && preSale?.opensAt) date.dateTime = preSale.opensAt;
+    // O aviso de horário provisório some quando a editora confirmar (timeConfirmed: true).
+    if (preSale?.timeConfirmed) section.querySelectorAll('[data-countdown-pending]').forEach((note) => { note.hidden = true; });
     const deadline = Date.parse(date?.dateTime);
     const timer = section.querySelector('[role="timer"]');
     const status = section.querySelector('[data-countdown-status]');
@@ -17,33 +29,44 @@
       seconds
     }));
 
-    if (!Number.isFinite(deadline) || !status || values.some(({ element }) => !element)) return null;
+    if (!Number.isFinite(deadline) || !timer || !status || values.some(({ element }) => !element)) return null;
 
     date.textContent = dateFormat.format(deadline);
-    timer.hidden = false;
-    return { deadline, status, values };
+    return { section, deadline, timer, status, values, finished: false };
   }).filter(Boolean);
+
+  function render(countdown, now) {
+    let remaining = Math.max(0, Math.ceil((countdown.deadline - now) / 1000));
+    for (const { element, seconds } of countdown.values) {
+      // Dias podem passar de dois dígitos; as demais unidades mantêm sempre dois.
+      const value = String(Math.floor(remaining / seconds)).padStart(2, '0');
+      if (element.textContent !== value) element.textContent = value;
+      remaining %= seconds;
+    }
+    if (now >= countdown.deadline && !countdown.finished) {
+      countdown.finished = true;
+      countdown.timer.hidden = true;
+      countdown.status.textContent = FINISHED_MESSAGE;
+      countdown.section.classList.add('is-finished');
+    } else if (!countdown.finished) {
+      countdown.timer.hidden = false;
+    }
+  }
 
   function update() {
     const now = Date.now();
-    for (const countdown of countdowns) {
-      let remaining = Math.max(0, Math.ceil((countdown.deadline - now) / 1000));
-      for (const { element, seconds } of countdown.values) {
-        const value = String(Math.floor(remaining / seconds)).padStart(2, '0');
-        if (element.textContent !== value) element.textContent = value;
-        remaining %= seconds;
-      }
-      if (now >= countdown.deadline && !countdown.status.textContent) {
-        countdown.status.textContent = 'Chegou o dia da pré-venda!';
-      }
-    }
-    return countdowns.some(({ deadline }) => deadline > now);
+    countdowns.forEach((countdown) => render(countdown, now));
+    return countdowns.some(({ finished }) => !finished);
   }
 
-  // Um único intervalo atende todos os componentes e termina com o último prazo.
-  if (update()) {
-    const interval = window.setInterval(() => {
-      if (!update()) window.clearInterval(interval);
-    }, 1000);
+  // O próximo tique acompanha a virada do segundo, sem acumular atraso.
+  let timeout = 0;
+  function schedule() {
+    window.clearTimeout(timeout);
+    if (!update()) return;
+    timeout = window.setTimeout(schedule, 1000 - (Date.now() % 1000) + 20);
   }
+
+  schedule();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
 })();

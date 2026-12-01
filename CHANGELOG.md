@@ -1,5 +1,50 @@
 # Histórico
 
+## Acionamento das autoras
+
+- Título “Autoras” e botão unificados em um único acionamento emoldurado: chamada “Por trás das histórias”, título “Conheça nossas autoras”, subtítulo e seta que gira ao abrir.
+
+## Biografias oficiais das autoras
+
+- Biografias oficiais de Júlia Lopes, Raissa Sodré e Sabine Vecchi cadastradas em `INSOMNIA_AUTHORS` (`catalog.js`), fonte única usada pela página inicial e pela aba “Sobre a autora” das páginas de livro.
+- Painel de leitura com título e rótulo alinhados à esquerda, parágrafos íntegros e botão de fechar no fim do texto.
+
+## Página individual de produto
+
+- Template único `produto.html?livro=slug` (compatível com GitHub Pages), alimentado por `catalog.js`, com breadcrumb semântico, galeria com ampliação, informações de compra, abas (sinopse, autora e ficha técnica) e outros livros.
+- *Não Descanse em Paz* cadastrado como primeiro livro de pré-venda, fora da grade do catálogo, com a contagem regressiva compartilhada com a página inicial; a data agora vem só de `preSale.opensAt`.
+- Placeholder de frete (`frete.js`) com campo de CEP mascarado e ponto de montagem para o widget do Melhor Envio, sem chamadas externas.
+- Cards e ficha do catálogo ligados às páginas de livro; favoritos e sacola preservados e compartilhados entre as páginas.
+
+## Acabamento dos cartões das autoras
+
+- Cartões cerca de 20% menores e centralizados (conjunto de até 980 px), com cantos suavizados e molduras mais visíveis nos dois temas.
+- “Ler biografia” em pílula lavanda, toda a superfície do cartão clicável e hover com transição suave na borda, moldura interna e acionamento.
+
+## Cartões das autoras
+
+- Seção de autoras com acionamento centralizado “Conheça nossas autoras” e três cartões iguais (Júlia Lopes, Raissa Sodré e Sabine Vecchi) com moldura dupla, arco para o ícone, nome em Libre Baskerville, separador ornamental e botão de biografia.
+- Biografia em painel editorial abaixo dos cartões (no celular, abaixo da autora escolhida), com uma aberta por vez, destaque do cartão selecionado e teclado completo.
+- Emblema provisório com o monograma da editora para Júlia e Raissa, pronto para receber os ícones oficiais sem alterar o layout. Biografias de Júlia e Raissa ainda pendentes.
+
+## Arquitetura da página
+
+- A seção de lançamento de *Não Descanse em Paz* passou a ser a primeira dobra, com capa e contagem visíveis sem rolagem em resoluções desktop usuais.
+- A mensagem “A noite é longa. As histórias também.” voltou ao hero, logo abaixo, com o destaque de Gargoyle Game (“Em 2027 na Insônia”) restaurado da implementação anterior.
+- Seletor de tema novamente no cabeçalho, em todas as larguras.
+- Rótulos com filete e hierarquia tipográfica do lançamento replicados nas demais seções, mantendo a paleta institucional.
+
+## Refinamento visual e estrutural
+
+- Paleta oficial centralizada em `--brand-*` e tokens semânticos `--color-*` para os dois temas: botões de ação em rosa, superfícies claras em lavanda, texto do tema claro em roxo profundo e lima apenas em foco, contadores e status. Contrastes conferidos para WCAG 2.2 AA.
+- Tipografia da cliente: Libre Baskerville nos títulos e Poppins na interface, em WOFF2 locais, centralizadas em `--font-heading` e `--font-body`. Escala, entrelinhas e espaçamentos revistos; rótulos em caixa alta passaram para frase normal.
+- Abertura mais leve: mensagem institucional centralizada sobre o banner oficial, sem a capa e a legenda de Gargoyle Game, com encontro suave com o cabeçalho e com a seção seguinte.
+- Nova seção de lançamento de *Não Descanse em Paz*, de Júlia Lopes, com a capa oficial íntegra, paleta vinho e carmim da capa e contador sem cartões, de largura estável.
+- Contagem regressiva reescrita: tique alinhado ao segundo, encerramento tratado sem valores negativos e data única no `<time datetime>`.
+- Autoras recolhidas por padrão, com botão, teclado, Escape, links internos e movimento reduzido (`autoras.js`).
+- Fundo refinado: véu de abertura e brasas mais suaves, lanterna mais leve e atmosfera discreta entre as seções.
+- Catálogo preservado; ajustes apenas de tipografia e proporção dos títulos dos cards.
+
 ## Integração da homologação
 
 - Menu animado, brasas, relógio da madrugada, sinos e voo até a sacola integrados aos componentes homologados.
