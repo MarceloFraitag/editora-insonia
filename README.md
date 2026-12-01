@@ -112,3 +112,11 @@ node --check frete.js
 ```
 
 No navegador, confira a busca, os filtros, a virada das cartas e a sacola. Use Enter na capa do Hero, navegue com Tab na ficha e feche com Escape para conferir a devolução do foco. Teste também ficha → sacola → resumo e a remoção do último favorito. A sacola usa miniaturas sem interação. Recarregue a página para conferir as preferências de tema e áudio.
+
+## Catálogo oculto temporariamente
+
+A seção `#catalogo` da página inicial (os três cards da Trilogia Gargoyle) está oculta a pedido da editora. O HTML, o CSS, os scripts (`cards.js`, `script.js`, `corvos.js`) e as imagens continuam intactos; os livros seguem no destaque, na contagem regressiva, nas autoras e nas páginas de produto.
+
+**Para reativar:** em `index.html`, remova o atributo `hidden` de `<section class="catalog-section section-wrap" id="catalogo" … hidden>`. Nada mais precisa mudar.
+
+Enquanto oculta, os links internos para `#catalogo` (menu, botão “Explorar livros físicos”, rodapé, biografia de Sabine, chat e “Voltar ao catálogo” em `produto.html`) não têm destino visível.
