@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1a101d">
+  <meta name="description" content="Página de livro da Editora Insônia.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Editora Insônia">
+  <meta property="og:title" content="Editora Insônia">
+  <meta property="og:description" content="Página de livro da Editora Insônia.">
+  <title>Livro — Editora Insônia</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/LibreBaskerville-Variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Poppins-Regular.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="produto.css">
+  <script src="catalog.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="olho.js" defer></script>
+  <script src="chat.js" defer></script>
+  <script src="corvos.js" defer></script>
+  <script src="cards.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="efeitos.js" defer></script>
+  <script src="frete.js" defer></script>
+  <script src="produto.js" defer></script>
+  <script src="countdown.js" defer></script>
+</head>
+<body class="product-body">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="announcement">
+    <span>Histórias para quem não tem medo da madrugada.</span>
+    <span class="preview-label">Prévia da loja</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html#inicio" aria-label="Editora Insônia, início">
+        <img src="assets/insomnia-logotype.svg" width="2048" height="1536" alt="Editora Insônia">
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="index.html#universo">Nosso universo</a>
+        <a href="index.html#informacoes">Informações</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-action favorites-shortcut" id="favorites-shortcut" type="button" aria-label="Ver livros favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          <span class="header-action-text">Favoritos</span><span class="counter favorites-count" hidden>0</span>
+        </button>
+        <button class="header-action cart-shortcut" id="open-cart" type="button" aria-label="Abrir sacola, 0 itens" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13L4 8ZM9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="header-action-text">Sacola</span><span class="counter cart-count">0</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Alternar modo claro e escuro" hidden>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z"/></svg>
+          <span class="sr-only">Modo claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Olho animado: abre o chat -->
+  <div class="olho-chat" id="olho-chat">
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+      <header class="chat-head">
+        <div><p class="eyebrow">Atendimento · prévia</p><h2 id="chat-title">Fale com a Insônia</h2></div>
+        <button type="button" class="icon-button chat-close" id="chat-close" aria-label="Fechar conversa">×</button>
+      </header>
+      <ol class="chat-log" id="chat-log" aria-live="polite"></ol>
+      <div class="chat-quick" id="chat-quick"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label class="sr-only" for="chat-input">Sua mensagem</label>
+        <input id="chat-input" type="text" placeholder="Escreva sua pergunta…" maxlength="300">
+        <button type="submit" class="chat-send" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </section>
+    <p class="chat-teaser" id="chat-teaser">Perdeu o sono? Posso ajudar a escolher um livro.</p>
+    <button type="button" class="olho-bubble" id="olho-bubble" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir conversa com a Insônia">
+      <span class="olho-palco" id="olho-palco"><canvas id="olho-tela" aria-hidden="true"></canvas></span>
+      <span class="olho-status" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <main id="conteudo">
+    <!-- Breadcrumb: Início e Catálogo são fixos; o último item é preenchido por produto.js. -->
+    <nav class="breadcrumb" aria-label="Trilha de navegação">
+      <ol class="breadcrumb-list section-wrap" id="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html#inicio">Início</a></li>
+        <li class="breadcrumb-item"><a href="index.html#catalogo">Catálogo</a></li>
+        <li class="breadcrumb-item" id="breadcrumb-current"><span aria-current="page">Livro</span></li>
+      </ol>
+    </nav>
+
+    <!-- Conteúdo gerado por produto.js a partir do livro informado em ?livro=slug (dados em catalog.js). -->
+    <div id="product-root" class="product-root">
+      <noscript><p class="product-notice section-wrap">Para ver a página do livro, ative o JavaScript do navegador ou volte ao <a href="index.html#catalogo">catálogo</a>.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top section-wrap">
+      <div class="footer-identity"><a class="brand footer-brand" href="index.html#inicio"><img src="assets/insomnia-logotype.svg" alt="Editora Insônia"></a><p>Para quem se perde nas páginas<br>e se encontra na madrugada.</p></div>
+      <div class="footer-links"><h3>Explorar</h3><a href="index.html#inicio">Início</a><a href="index.html#catalogo">Livros físicos</a><a href="index.html#universo">A editora</a><a href="index.html#autoras">Autoras</a></div>
+      <div class="footer-links"><h3>Loja oficial</h3><span>Informações de compra e atendimento estarão disponíveis na loja oficial.</span></div>
+      <div class="footer-quote">Leia até tarde.<br><em>Sonhe mais alto.</em><span aria-hidden="true">✶</span></div>
+    </div>
+    <div class="footer-bottom section-wrap">
+      <span>© 2026 Editora Insônia · Prévia da loja</span>
+      <span class="footer-phases" aria-hidden="true">☾ ◔ ● ◕ ☽</span>
+      <a href="index.html#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Sacola demo -->
+  <div class="drawer-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1" hidden>
+    <div class="drawer-header"><div><p class="eyebrow">Suas próximas leituras</p><h2 id="drawer-title">Minha sacola <span id="drawer-item-count">(0)</span></h2></div><button type="button" class="icon-button close-button" id="close-cart" aria-label="Fechar sacola">×</button></div>
+    <div class="drawer-body"><div class="cart-empty-state" id="cart-empty-state"><span aria-hidden="true">☾</span><h3>Sua sacola está vazia.</h3><p>Tem uma história esperando por você.</p><button type="button" class="button button-outline" id="empty-browse">Explorar o catálogo</button></div><ul class="drawer-items" id="drawer-items" aria-label="Livros na sacola"></ul></div>
+    <div class="drawer-footer" id="drawer-footer" hidden><div class="subtotal-line"><span>Subtotal</span><strong id="drawer-subtotal">R$ 0,00</strong></div><div class="shipping-note">Frete e prazo serão calculados na loja oficial.</div><button class="button button-primary checkout-trigger" type="button" id="open-checkout">Ver resumo do pedido <span aria-hidden="true">→</span></button><p>Prévia interativa: nenhum pagamento será realizado.</p></div>
+  </aside>
+
+  <div class="modal-overlay" id="modal-overlay" hidden></div>
+  <section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" tabindex="-1" hidden><button class="icon-button modal-close" type="button" data-close-modal aria-label="Fechar detalhes">×</button><div id="product-modal-content"></div></section>
+  <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" tabindex="-1" hidden><button class="icon-button modal-close" type="button" data-close-modal aria-label="Fechar resumo">×</button><div class="checkout-inner"><p class="eyebrow">Simulação · sem pagamento</p><h2 id="checkout-title">Resumo do pedido</h2><p class="checkout-description">Confira os livros e o subtotal da sua sacola de demonstração.</p><div id="checkout-items"></div><div class="checkout-totals"><div><span>Subtotal dos livros</span><strong id="checkout-subtotal"></strong></div><div><span>Frete</span><strong>A calcular</strong></div><div><span>Total final</span><strong>Definido na loja oficial</strong></div></div><div class="checkout-warning"><span aria-hidden="true">ⓘ</span><p>Não solicitamos nome, endereço ou cartão nesta prévia. Nenhum pedido será enviado ou cobrado.</p></div><button class="button button-muted" type="button" disabled>Pagamento indisponível nesta prévia</button><button type="button" class="text-link checkout-back" id="back-to-cart">← Voltar para a sacola</button></div></section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

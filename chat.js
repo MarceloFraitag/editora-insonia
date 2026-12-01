@@ -39,7 +39,12 @@
         const ir = document.createElement('button');
         ir.type = 'button';
         ir.textContent = 'Ver catálogo →';
-        ir.addEventListener('click', () => { fechar(); $('#catalogo')?.scrollIntoView({ behavior: 'smooth' }); });
+        ir.addEventListener('click', () => {
+          fechar();
+          const catalogo = $('#catalogo');
+          if (catalogo) catalogo.scrollIntoView({ behavior: 'smooth' });
+          else location.href = 'index.html#catalogo'; // fora da página inicial
+        });
         quick.prepend(ir);
       }
       log.scrollTop = log.scrollHeight;

@@ -2,8 +2,11 @@
 (() => {
   'use strict';
 
-  const catalog = Array.isArray(window.INSOMNIA_CATALOG) ? window.INSOMNIA_CATALOG : [];
-  const byId = new Map(catalog.map((product) => [product.id, product]));
+  const allProducts = Array.isArray(window.INSOMNIA_CATALOG) ? window.INSOMNIA_CATALOG : [];
+  // A grade do catálogo mostra só os livros listados; os demais (listed: false) têm página própria.
+  const catalog = allProducts.filter((product) => product.listed !== false);
+  const byId = new Map(allProducts.map((product) => [product.id, product]));
+  const productUrl = (product) => `produto.html?livro=${encodeURIComponent(product.slug)}`;
   // Chave da V5 para manter os dados salvos
   const storageKey = 'editora-insonia-v5-demo';
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -51,6 +54,8 @@
   function saveState() {
     try { localStorage.setItem(storageKey, JSON.stringify({ cart: state.cart, favorites: state.favorites })); }
     catch (_) { /* Segue em memória */ }
+    // A página de produto escuta este evento para atualizar o botão de favoritos.
+    document.dispatchEvent(new CustomEvent('insomnia:statechange', { detail: { favorites: [...state.favorites] } }));
   }
 
   function countItems() { return Object.values(state.cart).reduce((total, qty) => total + qty, 0); }
@@ -69,6 +74,10 @@
 
   // Carta de cada livro
   function coverMarkup(product) {
+    if (product.artwork === 'cover') {
+      const [image] = product.images || [];
+      return `<span class="product-cover-flat"><img src="${escape(image?.src)}" width="${image?.width}" height="${image?.height}" alt="${escape(image?.alt)}" loading="lazy"></span>`;
+    }
     const cards = { game: ['moon', 'A Lua — Ricci'], love: ['death', 'A Morte — Dylan'], mystery: ['hanged', 'O Enforcado — Mason'] };
     const [card, label] = cards[product.artwork];
     const isGame = product.artwork === 'game';
@@ -102,7 +111,7 @@
         <div>${coverMarkup(product)}</div>
       </div>
       <div class="product-content"><p class="product-series">${escape(product.series)} · ${escape(product.volume)}</p>
-        <h3>${escape(product.title)}</h3><p class="product-author editorial-name">${escape(product.author)}</p>
+        <h3><a class="product-title-link" href="${productUrl(product)}">${escape(product.title)}</a></h3><p class="product-author editorial-name">${escape(product.author)}</p>
         <div class="product-meta-row">${price}<span class="product-meta-note">Livro físico</span></div>
         <div class="product-actions${buy ? '' : ' product-actions--single'}">${buy}<button class="${detailsClass}" type="button" data-action="details" data-id="${escape(product.id)}" aria-label="Ver ficha de ${escape(product.title)}" aria-haspopup="dialog">${buy ? 'Ficha' : 'Ver ficha'} <span aria-hidden="true">↗</span></button></div>
       </div>
@@ -111,8 +120,11 @@
 
   // Busca e filtros
   function renderProducts() {
+    if (!grid) return;
     const search = normalize(state.search.trim());
-    const filtered = catalog.filter((product) => {
+    // Os favoritos incluem livros fora da grade, como o próximo lançamento.
+    const source = state.filter === 'favoritos' ? allProducts : catalog;
+    const filtered = source.filter((product) => {
       const filterOk = state.filter === 'todos' ||
         (state.filter === 'previs' && product.priceCents !== null) ||
         (state.filter === 'breve' && product.comingSoon) ||
@@ -182,12 +194,12 @@
     toastTimeout = setTimeout(() => { toast.classList.remove('visible'); }, 3000);
   }
 
-  function addItem(id, trigger) {
+  function addItem(id, trigger, amount = 1) {
     const product = byId.get(id);
     if (!product?.purchasableInDemo || product.priceCents === null) return;
     const existing = state.cart[id] || 0;
     if (existing >= 99) { announce('Máximo de 99 unidades na demonstração.'); return; }
-    state.cart[id] = existing + 1;
+    state.cart[id] = Math.min(99, existing + amount);
     saveState();
     // O catálogo fica no DOM para que o botão de origem receba o foco ao fechar.
     renderHeader();
@@ -226,11 +238,12 @@
     const product = byId.get(id);
     if (!product) return;
     const position = state.favorites.indexOf(id);
-    const index = [...grid.querySelectorAll('.product-favorite')].indexOf(trigger);
+    const index = grid ? [...grid.querySelectorAll('.product-favorite')].indexOf(trigger) : -1;
     if (position === -1) state.favorites.push(id);
     else state.favorites.splice(position, 1);
     const added = position === -1;
     saveState(); renderHeader(); renderProducts();
+    if (!grid) { announce(`${product.title} ${added ? 'salvo nos' : 'removido dos'} favoritos.`); return; }
     const sameBook = grid.querySelector(`[data-action="favorite"][data-id="${CSS.escape(id)}"]`);
     const remaining = grid.querySelectorAll('.product-favorite');
     (sameBook || remaining[index] || remaining[remaining.length - 1] || $('#reset-filters')).focus();
@@ -294,6 +307,7 @@
       ${product.tropes ? `<ul class="trope-list">${product.tropes.map(t => `<li>${escape(t)}</li>`).join('')}</ul>` : ''}<p class="modal-description">${escape(product.description)}</p><p class="modal-description-secondary">${escape(product.details)}</p>
       <dl class="modal-specs">${specs.map(([name, value]) => `<div><dt>${escape(name)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
       <div class="modal-buy-row">${product.priceCents === null ? '' : `<div class="modal-price">${formatPrice(product.priceCents)}${product.priceIsExample ? '<small>Preço ilustrativo</small>' : ''}</div>`}${buy}</div>
+      <a class="text-link modal-page-link" href="${productUrl(product)}">Ver página do livro <span aria-hidden="true">→</span></a>
 </div></div>`;
     showLayer(productModal, trigger);
   }
@@ -301,7 +315,7 @@
   function setFilter(filter, focusFilter = false) {
     state.filter = filter;
     renderProducts();
-    if (focusFilter) $('[data-filter].is-active').focus();
+    if (focusFilter) $('[data-filter].is-active')?.focus();
   }
 
   function closeMenu() {
@@ -333,15 +347,20 @@
   $('#empty-browse').addEventListener('click', () => {
     hideLayers({ restoreFocus: false });
     focusBeforeLayer = null;
-    $('#catalog-title').focus();
+    // Fora da página inicial, volta ao catálogo.
+    if (grid) $('#catalog-title').focus();
+    else location.href = 'index.html#catalogo';
   });
   $('#back-to-cart').addEventListener('click', () => {
     openCart();
     $('#open-checkout').focus();
   });
-  $('#favorites-shortcut').addEventListener('click', () => setFilter('favoritos', true));
-  $('#search-books').addEventListener('input', (event) => { state.search = event.target.value; renderProducts(); });
-  $('#reset-filters').addEventListener('click', () => {
+  $('#favorites-shortcut').addEventListener('click', () => {
+    if (grid) setFilter('favoritos', true);
+    else location.href = 'index.html?filtro=favoritos#catalogo';
+  });
+  $('#search-books')?.addEventListener('input', (event) => { state.search = event.target.value; renderProducts(); });
+  $('#reset-filters')?.addEventListener('click', () => {
     state.search = ''; $('#search-books').value = ''; setFilter('todos');
     $('[data-filter="todos"]').focus();
   });
@@ -373,17 +392,6 @@
 
   // Tema claro e escuro
   const themeToggle = $('#theme-toggle');
-  const mobileHeader = matchMedia('(max-width: 900px)');
-  const themeHome = themeToggle.previousElementSibling;
-  const headerActions = $('.header-actions');
-
-  function placeThemeToggle() {
-    // Move o mesmo controle para manter seus eventos e seu foco ao mudar a largura.
-    const hadFocus = document.activeElement === themeToggle;
-    if (mobileHeader.matches) headerActions.append(themeToggle);
-    else themeHome.after(themeToggle);
-    if (hadFocus) themeToggle.focus({ preventScroll: true });
-  }
   const themeStorageKey = 'editora-insonia-theme';
   let lightTheme = false;
   try { lightTheme = localStorage.getItem(themeStorageKey) === 'light'; }
@@ -396,8 +404,6 @@
   }
 
   applyTheme();
-  placeThemeToggle();
-  mobileHeader.addEventListener('change', placeThemeToggle);
   themeToggle.hidden = false;
   themeToggle.addEventListener('click', () => {
     lightTheme = !lightTheme;
@@ -406,7 +412,16 @@
     catch { /* Mantém o tema nesta página */ }
   });
 
+  // Acesso mínimo para a página de produto reutilizar a sacola e os favoritos.
+  window.insomniaStore = Object.freeze({
+    addItem,
+    isFavorite: (id) => state.favorites.includes(id),
+    formatPrice
+  });
+
   loadState();
+  // Link vindo de outra página (ex.: atalho de favoritos na página de produto).
+  if (grid && new URLSearchParams(location.search).get('filtro') === 'favoritos') state.filter = 'favoritos';
   renderHeader();
   renderProducts();
 })();
