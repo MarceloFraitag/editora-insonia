@@ -1,5 +1,11 @@
 # Histórico
 
+## Autenticação com Firebase
+
+- Login e cadastro por e-mail e senha, acesso com Google, confirmação de e-mail, recuperação de senha, sessão persistente, logout e tela “Minha conta” com os dados reais da conta (`auth-firebase.js`, `firebase-config.js`, `conta.js`).
+- Integração isolada em `window.InsoniaAuth`, pronta para ser trocada pelo WordPress/WooCommerce. Sem Firestore. Configuração e contas de teste em `docs/FIREBASE-AUTH.md`.
+- Enquanto `firebase-config.js` estiver vazio, as telas avisam que o acesso ainda não está configurado.
+
 ## Nova data da pré-venda, nomenclatura e Área do leitor
 
 - Abertura da pré-venda em 10/12/2026, às 10h de Brasília (`2026-12-10T10:00:00-03:00`), definida uma única vez em `PRESALE_OPENS_AT` (`catalog.js`) e lida pela home, pela página do livro e pelos kits. O aviso de horário provisório foi removido.

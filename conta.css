@@ -44,3 +44,15 @@
 .account-or{display:flex;align-items:center;gap:14px;margin:0;color:var(--muted);font:400 13px/1 var(--font-body)}
 .account-or::before,.account-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .account-title+.account-social{margin-top:24px}
+
+/* Minha conta */
+.account-data{margin:24px 0;border-top:1px solid var(--line)}
+.account-data>div{display:grid;grid-template-columns:minmax(120px,.45fr) 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font:400 14px/1.6 var(--font-body)}
+.account-data dt{color:var(--muted)}
+.account-data dd{margin:0;overflow-wrap:anywhere}
+.account-verify{margin:0 0 18px;padding:14px;border:1px dashed var(--pink);border-radius:6px;font:400 14px/1.6 var(--font-body)}
+.account-verify p{margin:0 0 12px;color:var(--muted)}
+.account-verify-actions{display:flex;flex-wrap:wrap;gap:10px}
+.account-view .account-submit{margin-top:6px}
+.account-notice[data-kind="error"]{border-style:solid}
+@media(max-width:600px){.account-data>div{grid-template-columns:minmax(0,1fr);gap:0}}
