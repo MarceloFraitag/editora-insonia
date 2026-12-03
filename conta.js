@@ -17,8 +17,7 @@
     form?.reset();
     form?.querySelectorAll('.field-input').forEach((input) => input.setCustomValidity(''));
     form?.querySelectorAll('.field-toggle').forEach((toggle) => setVisible(toggle, false));
-    const notice = view.querySelector('.account-notice');
-    if (notice) { notice.hidden = true; notice.textContent = ''; }
+    view.querySelectorAll('.account-notice').forEach((notice) => { notice.hidden = true; notice.textContent = ''; });
   }
 
   function show(name, { focus = false } = {}) {
@@ -60,6 +59,15 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       // Nada é lido, enviado ou guardado: as senhas digitadas são apagadas e o leitor é avisado.
       form.querySelectorAll('input[type="password"], .field-input[type="text"][autocomplete*="password"]').forEach((input) => { input.value = ''; });
+      if (notice) { notice.textContent = UNAVAILABLE; notice.hidden = false; }
+    });
+  });
+
+  // Acesso com Google: apenas a interface. Não há OAuth, chave ou token; o clique só informa a indisponibilidade.
+  // Na integração real (OAuth 2.0 / OpenID Connect), este botão passa a iniciar o fluxo do provedor no WordPress.
+  document.querySelectorAll('[data-google-signin]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const notice = button.closest('.account-social')?.querySelector('[data-google-notice]');
       if (notice) { notice.textContent = UNAVAILABLE; notice.hidden = false; }
     });
   });
