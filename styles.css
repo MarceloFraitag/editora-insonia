@@ -400,7 +400,7 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-emblem img{object-fit:cover;object-position:50% 28%}
 /* Enquadramento individual: --zoom e --ox/--oy (origem do zoom) mantêm o rosto no mesmo lugar do arco, sem distorcer a arte. */
 .author-emblem img{position:absolute;inset:0;transform:scale(var(--zoom,1));transform-origin:var(--ox,50%) var(--oy,50%)}
-.author-emblem[data-author="raissa-sodre"] img{--zoom:1.7;--ox:51%;--oy:0%;object-position:50% 0%}
+.author-emblem[data-author="raissa-sodre"] img{--zoom:2.5;--ox:51%;--oy:0%;object-position:50% 0%}
 .author-emblem[data-author="julia-lopes"] img{--zoom:1.7;--ox:50%;--oy:0%;object-position:50% 0%}
 /* Emblema provisório: o monograma da editora, na cor do tema. Remova .is-placeholder ao receber o ícone oficial. */
 .author-emblem.is-placeholder::before{content:"";position:absolute;inset:30% 20%;background:var(--pink);opacity:.75;-webkit-mask:url("assets/brand/insomnia-eye.svg") center/contain no-repeat;mask:url("assets/brand/insomnia-eye.svg") center/contain no-repeat}
