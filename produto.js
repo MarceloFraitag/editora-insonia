@@ -227,6 +227,34 @@
       </div>`;
   }
 
+  // Detalhes da edição: usa item.features (catalog.js) quando existir; senão deriva só do que já está cadastrado
+  // (acabamento, corte e brindes do kit). Nada é inventado: sem dados confirmados, a seção não aparece.
+  // Ícones: assets/icons/edicao/<icon>.svg (ver assets/icons/edicao/LEIAME.md).
+  function featuresOf(item) {
+    if (Array.isArray(item.features)) return item.features;
+    const list = [];
+    if (item.binding) list.push({ icon: 'book', label: 'Acabamento', title: item.binding });
+    if (item.edge) list.push({ icon: 'eye', label: 'Corte', title: item.edge });
+    if (item.kit?.perks?.length) list.push({ icon: 'spell-book', label: 'Acompanha', title: 'Brindes do kit', text: 'Veja a relação completa em “O que acompanha o kit”.' });
+    return list;
+  }
+
+  function featuresMarkup(item) {
+    const features = featuresOf(item).filter((feature) => feature?.title);
+    if (!features.length) return '';
+    return `
+      <section class="edition-details" aria-labelledby="edition-details-title">
+        <h2 class="edition-details-title" id="edition-details-title">Detalhes da edição</h2>
+        <ul class="edition-features">${features.map((feature) => `
+          <li class="edition-feature">
+            ${feature.icon ? `<span class="edition-icon" data-icon="${escape(feature.icon)}" aria-hidden="true"></span>` : ''}
+            ${feature.label ? `<span class="edition-feature-label">${escape(feature.label)}</span>` : ''}
+            <h3 class="edition-feature-title">${escape(feature.title)}</h3>
+            ${feature.text ? `<p class="edition-feature-text">${escape(feature.text)}</p>` : ''}
+          </li>`).join('')}</ul>
+      </section>`;
+  }
+
   function synopsisMarkup(item) {
     const paragraphs = item.synopsis ? String(item.synopsis).split(/\n{2,}/).map((text) => `<p>${escape(text)}</p>`).join('') : '';
     const tropes = item.tropes?.length ? `<ul class="trope-list" aria-label="Temas do livro">${item.tropes.map((trope) => `<li>${escape(trope)}</li>`).join('')}</ul>` : '';
@@ -447,6 +475,7 @@
           ${galleryMarkup(item)}
           ${summaryMarkup(item)}
         </div>
+        ${featuresMarkup(item)}
         ${tabsMarkup(item)}
         ${item.preSale ? '<section class="product-presale-guide" id="como-funciona-pre-venda" data-presale-guide></section>' : ''}
         ${relatedMarkup(item)}

@@ -120,6 +120,25 @@ a.edition-link:hover{border-color:var(--pink);background:var(--theme-hover)}
   .kit-facts>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
 
+/* Detalhes da edição: três diferenciais em linha, sem cards. Ícones monocromáticos herdam a cor do tema via máscara. */
+.edition-details{margin-top:clamp(44px,6vw,80px);padding-block:clamp(30px,4vw,48px);border-block:1px solid var(--line);text-align:center}
+.edition-details-title{margin:0 0 clamp(26px,3.4vw,40px);font:400 clamp(22px,2.4vw,30px)/1.3 var(--font-heading);letter-spacing:-.01em}
+.edition-features{display:flex;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
+.edition-feature{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 1 220px;max-width:340px;padding:4px clamp(18px,3vw,40px)}
+.edition-feature+.edition-feature::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:var(--line)}
+.edition-icon{display:block;width:44px;height:44px;margin-bottom:16px;background:var(--product-accent);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.edition-icon[data-icon="eye"]{--icon:url("assets/icons/edicao/eye.svg")}
+.edition-icon[data-icon="book"]{--icon:url("assets/icons/edicao/book.svg")}
+.edition-icon[data-icon="spell-book"]{--icon:url("assets/icons/edicao/spell-book.svg")}
+.edition-feature-label{margin-bottom:4px;color:var(--pink);font:500 12px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+.edition-feature-title{margin:0;font:400 clamp(18px,1.7vw,21px)/1.35 var(--font-heading);text-wrap:balance;overflow-wrap:anywhere}
+.edition-feature-text{max-width:30ch;margin:8px 0 0;color:var(--muted);font:400 14px/1.7 var(--font-body)}
+@media(max-width:760px){
+  .edition-features{flex-direction:column;align-items:center;gap:26px}
+  .edition-feature{flex:none;width:100%;max-width:360px}
+  .edition-feature+.edition-feature::before{left:25%;right:25%;top:-13px;bottom:auto;width:auto;height:1px}
+}
+
 /* Abas */
 .product-info{margin-top:clamp(44px,6vw,80px)}
 .tab-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
