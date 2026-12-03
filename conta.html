@@ -27,6 +27,8 @@
   <script src="cards.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="efeitos.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="auth-firebase.js" defer></script>
   <script src="conta.js" defer></script>
 </head>
 <body class="account-body">
@@ -55,13 +57,13 @@
         <a class="header-action account-shortcut" href="conta.html#entrar" aria-label="Área do leitor" title="Área do leitor">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg>
         </a>
-        <button class="header-action favorites-shortcut" id="favorites-shortcut" type="button" aria-label="Ver livros favoritos">
+        <button class="header-action favorites-shortcut" id="favorites-shortcut" type="button" aria-label="Ver livros favoritos" title="Favoritos">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-          <span class="header-action-text">Favoritos</span><span class="counter favorites-count" hidden>0</span>
+          <span class="counter favorites-count" hidden aria-hidden="true">0</span>
         </button>
-        <button class="header-action cart-shortcut" id="open-cart" type="button" aria-label="Abrir sacola, 0 itens" aria-haspopup="dialog">
+        <button class="header-action cart-shortcut" id="open-cart" type="button" aria-label="Abrir sacola, 0 itens" title="Sacola" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 12h-13L4 8ZM9 9V6a3 3 0 0 1 6 0v3"/></svg>
-          <span class="header-action-text">Sacola</span><span class="counter cart-count">0</span>
+          <span class="counter cart-count" aria-hidden="true">0</span>
         </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Alternar modo claro e escuro" hidden>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -105,23 +107,23 @@
     </nav>
 
     <!--
-      Área do leitor: apenas a estrutura visual. Não há autenticação, sessão ou envio de dados.
-      Os campos não têm atributo name e nada é gravado no navegador. Na migração para WordPress, estes
-      formulários passam a apontar para o login, o registro e a recuperação de senha nativos do sistema.
+      Área do leitor. A autenticação fica em auth-firebase.js (window.InsoniaAuth); conta.js só cuida da interface.
+      Os campos não têm atributo name e o site não grava senhas nem credenciais no navegador.
+      Sem firebase-config.js preenchido, as telas avisam que o acesso ainda não está configurado.
     -->
     <div class="account section-wrap">
-      <aside class="account-aside" aria-hidden="true">
-        <span class="account-ornament">☽</span>
-        <p class="account-aside-title">O lar dos leitores mais insones</p>
-        <p class="account-aside-text">Leia até tarde. Sonhe mais alto.</p>
-        <span class="account-divider">☾ ────── ✦ ────── ☽</span>
-      </aside>
-
       <div class="account-panel">
         <section class="account-view" id="view-entrar" data-view="entrar" aria-labelledby="title-entrar">
-          <p class="eyebrow">Área do leitor</p>
           <h1 class="account-title" id="title-entrar" tabindex="-1">Bem-vindo de volta, leitor insone.</h1>
           <p class="account-lead">As melhores histórias estão esperando por você.</p>
+          <div class="account-social">
+            <button class="google-button" type="button" data-google-signin>
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              <span>Continuar com Google</span>
+            </button>
+            <p class="account-notice" role="status" aria-live="polite" data-google-notice hidden></p>
+            <p class="account-or" role="separator"><span>ou</span></p>
+          </div>
           <form class="account-form" data-account-form="entrar" novalidate>
           <div class="field">
             <label class="field-label" for="login-email">E-mail</label>
@@ -139,16 +141,21 @@
             </div>
           <p class="account-notice" role="status" aria-live="polite" hidden></p>
             <button class="button button-primary account-submit" type="submit">Entrar</button>
-          <p class="account-soon">Prévia: esta área ainda não está disponível. Nenhum dado é enviado ou armazenado.</p>
           </form>
           <p class="account-switch">Ainda não tem conta? <a class="text-link" href="#criar-conta">Criar minha conta</a></p>
           <a class="text-link account-home" href="index.html#inicio"><span aria-hidden="true">←</span> Voltar à página inicial</a>
         </section>
 
         <section class="account-view" id="view-criar-conta" data-view="criar-conta" aria-labelledby="title-criar-conta" hidden>
-          <p class="eyebrow">Área do leitor</p>
           <h1 class="account-title" id="title-criar-conta" tabindex="-1">Crie sua conta de leitor.</h1>
-          <p class="account-lead">Pedimos só o essencial para começar.</p>
+          <div class="account-social">
+            <button class="google-button" type="button" data-google-signin>
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              <span>Continuar com Google</span>
+            </button>
+            <p class="account-notice" role="status" aria-live="polite" data-google-notice hidden></p>
+            <p class="account-or" role="separator"><span>ou</span></p>
+          </div>
           <form class="account-form" data-account-form="criar-conta" novalidate>
           <div class="field">
             <label class="field-label" for="cadastro-nome">Nome completo</label>
@@ -162,7 +169,7 @@
           </div>
           <div class="field">
             <label class="field-label" for="cadastro-senha">Senha</label>
-            <div class="field-box"><span class="field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 11h11v8.5h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><input class="field-input" id="cadastro-senha" type="password" autocomplete="new-password" required><button class="field-toggle" type="button" aria-pressed="false" aria-controls="cadastro-senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+            <div class="field-box"><span class="field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 11h11v8.5h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><input class="field-input" id="cadastro-senha" type="password" autocomplete="new-password" required minlength="8"><button class="field-toggle" type="button" aria-pressed="false" aria-controls="cadastro-senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
             
           </div>
           <div class="field">
@@ -172,13 +179,11 @@
           </div>
           <p class="account-notice" role="status" aria-live="polite" hidden></p>
             <button class="button button-primary account-submit" type="submit">Criar conta</button>
-          <p class="account-soon">Prévia: esta área ainda não está disponível. Nenhum dado é enviado ou armazenado.</p>
           </form>
           <p class="account-switch">Já tem conta? <a class="text-link" href="#entrar">Voltar ao login</a></p>
         </section>
 
         <section class="account-view" id="view-recuperar-senha" data-view="recuperar-senha" aria-labelledby="title-recuperar-senha" hidden>
-          <p class="eyebrow">Área do leitor</p>
           <h1 class="account-title" id="title-recuperar-senha" tabindex="-1">Recupere o acesso.</h1>
           <p class="account-lead">Informe o e-mail da sua conta para receber as instruções.</p>
           <form class="account-form" data-account-form="recuperar-senha" novalidate>
@@ -189,9 +194,30 @@
           </div>
           <p class="account-notice" role="status" aria-live="polite" hidden></p>
             <button class="button button-primary account-submit" type="submit">Recuperar senha</button>
-          <p class="account-soon">Prévia: esta área ainda não está disponível. Nenhum dado é enviado ou armazenado.</p>
           </form>
           <p class="account-switch"><a class="text-link" href="#entrar"><span aria-hidden="true">←</span> Voltar ao login</a></p>
+        </section>
+
+        <section class="account-view" id="view-minha-conta" data-view="minha-conta" aria-labelledby="title-minha-conta" hidden>
+          <h1 class="account-title" id="title-minha-conta" tabindex="-1">Olá, <span data-account="name">leitor insone</span>.</h1>
+          <p class="account-lead">Esta é a sua área do leitor.</p>
+          <dl class="account-data">
+            <div><dt>Nome</dt><dd data-account="fullname"></dd></div>
+            <div><dt>E-mail</dt><dd data-account="email"></dd></div>
+            <div><dt>Confirmação do e-mail</dt><dd data-account="verified"></dd></div>
+            <div><dt>Acesso por</dt><dd data-account="provider"></dd></div>
+            <div><dt>Conta criada em</dt><dd data-account="created"></dd></div>
+          </dl>
+          <div class="account-verify" data-account-verify hidden>
+            <p>Enviamos um e-mail de confirmação para o endereço da sua conta. Depois de confirmar, atualize o status.</p>
+            <div class="account-verify-actions">
+              <button class="button button-outline" type="button" data-account-resend>Reenviar e-mail</button>
+              <button class="button button-outline" type="button" data-account-refresh>Já confirmei</button>
+            </div>
+          </div>
+          <p class="account-notice" role="status" aria-live="polite" data-account-notice hidden></p>
+          <button class="button button-primary account-submit" type="button" data-account-logout>Sair</button>
+          <a class="text-link account-home" href="index.html#inicio"><span aria-hidden="true">←</span> Voltar à página inicial</a>
         </section>
       </div>
     </div>

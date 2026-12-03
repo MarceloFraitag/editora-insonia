@@ -1,12 +1,5 @@
 /* Área do leitor (conta.html). Usa as variáveis e os componentes de styles.css e produto.css (breadcrumb em produto.css). */
-.account{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:0;margin-block:clamp(32px,5vw,72px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--theme-surface)}
-.account-aside{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(32px,5vw,64px);background:var(--brand-purple);color:#fbf3f6;text-align:center;overflow:hidden}
-.account-aside::before{content:"";position:absolute;inset:16px;border:1px solid #d7cfff40;pointer-events:none}
-.account-ornament{position:absolute;right:6%;top:-18px;font-size:150px;line-height:1;color:var(--brand-lavender);opacity:.1}
-.account-aside-title{position:relative;margin:0;max-width:16ch;font:400 clamp(22px,2.6vw,32px)/1.35 var(--font-heading);text-wrap:balance}
-.account-aside-text{position:relative;margin:0;max-width:30ch;color:var(--brand-lavender);font:400 15px/1.7 var(--font-body)}
-.account-divider{position:relative;color:var(--brand-lavender);font-size:13px;opacity:.8}
-
+.account{width:min(520px,calc(100% - 2 * var(--gutter)));margin-block:clamp(32px,5vw,72px);border:1px solid var(--line);border-radius:8px;background:var(--theme-surface)}
 .account-panel{padding:clamp(28px,5vw,64px);min-width:0}
 .account-view{max-width:440px;margin-inline:auto}
 .account-title{margin:0 0 10px;font:400 clamp(26px,3.2vw,36px)/1.25 var(--font-heading);letter-spacing:-.012em;text-wrap:balance}
@@ -32,18 +25,34 @@
 .check input{width:18px;height:18px;margin:0;accent-color:var(--color-cta)}
 .account-notice{margin:0;padding:12px 14px;border:1px dashed var(--pink);border-radius:6px;color:var(--cream);font:400 14px/1.6 var(--font-body)}
 .account-submit{width:100%}
-.account-soon{margin:0;color:var(--muted);font:400 12px/1.6 var(--font-body);text-align:center}
 .account-switch{margin:22px 0 0;color:var(--muted);font:400 14px/1.6 var(--font-body)}
 .account-home{margin-top:6px}
 
-@media(max-width:900px){
-  .account{grid-template-columns:minmax(0,1fr)}
-  .account-aside{padding:28px var(--gutter)}
-  .account-aside-text,.account-divider{display:none}
-  .account-ornament{font-size:96px}
-}
 @media(max-width:600px){
   .breadcrumb-list{font-size:12px}
   .account{margin-block:0 32px;border-inline:0;border-radius:0;width:100%}
   .account-panel{padding:28px var(--gutter) 36px}
 }
+
+/* Acesso com Google: botão no padrão visual do Google (G colorido, fundo neutro, sem sombra). Só interface. */
+.account-social{display:grid;gap:14px;margin-bottom:22px}
+.google-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 16px;border:1px solid #8e918f;border-radius:4px;background:#131314;color:#e3e3e3;font:500 14px/1.4 Roboto,Arial,sans-serif;transition:background-color .2s}
+.google-button svg{flex:none;width:18px;height:18px;stroke:none}
+.google-button:hover{background:#1f1f21}
+.theme-light .google-button{border-color:#747775;background:#fff;color:#1f1f1f}
+.theme-light .google-button:hover{background:#f6f6f6}
+.account-or{display:flex;align-items:center;gap:14px;margin:0;color:var(--muted);font:400 13px/1 var(--font-body)}
+.account-or::before,.account-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.account-title+.account-social{margin-top:24px}
+
+/* Minha conta */
+.account-data{margin:24px 0;border-top:1px solid var(--line)}
+.account-data>div{display:grid;grid-template-columns:minmax(120px,.45fr) 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font:400 14px/1.6 var(--font-body)}
+.account-data dt{color:var(--muted)}
+.account-data dd{margin:0;overflow-wrap:anywhere}
+.account-verify{margin:0 0 18px;padding:14px;border:1px dashed var(--pink);border-radius:6px;font:400 14px/1.6 var(--font-body)}
+.account-verify p{margin:0 0 12px;color:var(--muted)}
+.account-verify-actions{display:flex;flex-wrap:wrap;gap:10px}
+.account-view .account-submit{margin-top:6px}
+.account-notice[data-kind="error"]{border-style:solid}
+@media(max-width:600px){.account-data>div{grid-template-columns:minmax(0,1fr);gap:0}}

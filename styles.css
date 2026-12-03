@@ -128,10 +128,12 @@ a.text-link:hover,.text-link:hover{color:var(--pink);text-decoration:underline}
 .main-nav a{min-height:44px;display:flex;align-items:center;color:var(--cream);transition:color .2s}
 .nav-account{display:none!important}
 .main-nav a:hover{color:var(--pink);text-decoration:underline;text-underline-offset:.35em}
-.header-actions{display:flex;gap:16px;align-items:center;justify-self:end}
-.header-action{display:flex;align-items:center;justify-content:center;gap:7px;position:relative;background:transparent;border:0;min-width:44px;min-height:44px;padding:8px 0;font:500 12px/1.35 var(--font-body)}
+.header-actions{display:flex;gap:6px;align-items:center;justify-self:end}
+/* Atalhos só com ícone: 44 px iguais; o contador fica sobre o canto do ícone. */
+.header-action{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent}
 .header-action:hover{color:var(--pink)}
 .header-action svg{height:21px;width:21px}
+.header-action .counter{position:absolute;top:3px;right:1px;min-width:16px;height:16px;padding-inline:4px;font-size:10px;line-height:1;pointer-events:none}
 .counter{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:50%;background:var(--color-highlight);color:var(--color-highlight-text);font:500 11px var(--font-body)}
 .menu-toggle{display:none}
 /* Abertura institucional: mensagem da editora e destaque de Gargoyle Game sobre o banner oficial.
