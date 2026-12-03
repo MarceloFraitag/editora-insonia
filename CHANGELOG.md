@@ -1,5 +1,19 @@
 # Histórico
 
+## Nova data da pré-venda, nomenclatura e Área do leitor
+
+- Abertura da pré-venda em 10/12/2026, às 10h de Brasília (`2026-12-10T10:00:00-03:00`), definida uma única vez em `PRESALE_OPENS_AT` (`catalog.js`) e lida pela home, pela página do livro e pelos kits. O aviso de horário provisório foi removido.
+- A contagem encerrada mostra a mensagem final, sem valores negativos, e não habilita compra: as páginas de produto informam “Compra indisponível nesta prévia”, independentemente da data.
+- “Explorar livros físicos” virou “Conhecer os lançamentos” (leva a `#lancamento`); “Livros físicos” no rodapé virou “Livros”; descrições e textos que sugeriam venda imediata foram revistos.
+- Área do leitor (`conta.html`, `conta.js`, `conta.css`): login, cadastro e recuperação de senha, só como interface. Sem autenticação, sessão, armazenamento ou envio de dados; ao tentar enviar, o leitor é avisado de que a função ainda não está disponível. Acesso por ícone no cabeçalho e por item no menu mobile.
+
+## Pré-venda, kits e frases institucionais
+
+- Frases oficiais da editora distribuídas no hero (“O lar dos leitores mais insones”, “A noite é curta demais…”, “Pros leitores…”) e no manifesto (“Porque as melhores histórias não terminam às três da manhã.”).
+- Seção “Como funciona a pré-venda da Insônia?” com quatro etapas numeradas e destaque de 60 dias úteis. Conteúdo em `INSOMNIA_PRESALE_GUIDE` (`catalog.js`), montado por `prevenda.js` na home e nas páginas de produto em pré-venda (com link a partir do bloco de pré-venda).
+- *Não Descanse em Paz*: gêneros (Dark Romance, Fantasia Sombria, Ficção) e sinopse oficial.
+- Kits Gumiho (luxo) e Zumbi (brochura) cadastrados em `catalog.js` (fora da grade, sem preço e sem compra), com brindes, acabamento, corte, breadcrumb com o livro, escolha de edição e diferenciação visual por `data-edition`.
+
 ## Acionamento das autoras
 
 - Título “Autoras” e botão unificados em um único acionamento emoldurado: chamada “Por trás das histórias”, título “Conheça nossas autoras”, subtítulo e seta que gira ao abrir.

@@ -27,6 +27,7 @@
   <script src="menu.js" defer></script>
   <script src="efeitos.js" defer></script>
   <script src="frete.js" defer></script>
+  <script src="prevenda.js" defer></script>
   <script src="produto.js" defer></script>
   <script src="countdown.js" defer></script>
 </head>
@@ -50,8 +51,12 @@
         <a href="index.html#catalogo">Catálogo</a>
         <a href="index.html#universo">Nosso universo</a>
         <a href="index.html#informacoes">Informações</a>
+        <a class="nav-account" href="conta.html#entrar">Área do leitor</a>
       </nav>
       <div class="header-actions">
+        <a class="header-action account-shortcut" href="conta.html#entrar" aria-label="Área do leitor" title="Área do leitor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg>
+        </a>
         <button class="header-action favorites-shortcut" id="favorites-shortcut" type="button" aria-label="Ver livros favoritos">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
           <span class="header-action-text">Favoritos</span><span class="counter favorites-count" hidden>0</span>
@@ -110,7 +115,7 @@
   <footer class="site-footer">
     <div class="footer-top section-wrap">
       <div class="footer-identity"><a class="brand footer-brand" href="index.html#inicio"><img src="assets/insomnia-logotype.svg" alt="Editora Insônia"></a><p>Para quem se perde nas páginas<br>e se encontra na madrugada.</p></div>
-      <div class="footer-links"><h3>Explorar</h3><a href="index.html#inicio">Início</a><a href="index.html#catalogo">Livros físicos</a><a href="index.html#universo">A editora</a><a href="index.html#autoras">Autoras</a></div>
+      <div class="footer-links"><h3>Explorar</h3><a href="index.html#inicio">Início</a><a href="index.html#lancamento">Livros</a><a href="index.html#universo">A editora</a><a href="index.html#autoras">Autoras</a></div>
       <div class="footer-links"><h3>Loja oficial</h3><span>Informações de compra e atendimento estarão disponíveis na loja oficial.</span></div>
       <div class="footer-quote">Leia até tarde.<br><em>Sonhe mais alto.</em><span aria-hidden="true">✶</span></div>
     </div>

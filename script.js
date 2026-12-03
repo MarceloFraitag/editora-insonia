@@ -133,7 +133,7 @@
     });
     grid.innerHTML = filtered.map(productCard).join('');
     empty.hidden = filtered.length !== 0;
-    $('#catalog-feedback').textContent = `${filtered.length} ${filtered.length === 1 ? 'título encontrado' : 'títulos encontrados'} · livros físicos`;
+    $('#catalog-feedback').textContent = `${filtered.length} ${filtered.length === 1 ? 'título encontrado' : 'títulos encontrados'}`;
     $('#all-count').textContent = String(catalog.length);
     document.querySelectorAll('[data-filter]').forEach((button) => {
       const selected = button.dataset.filter === state.filter;

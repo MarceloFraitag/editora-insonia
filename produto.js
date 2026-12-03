@@ -20,6 +20,9 @@
   const scrollBehavior = () => (reducedMotion.matches ? 'auto' : 'smooth');
   const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'America/Sao_Paulo' });
 
+  const bySlug = (value) => products.find((item) => item.slug === value);
+  const genresOf = (item) => (item.genres?.length ? item.genres : [item.category].filter(Boolean));
+
   const slug = new URLSearchParams(location.search).get('livro');
   const product = products.find((item) => item.slug === slug);
 
@@ -27,14 +30,26 @@
     document.querySelector(selector)?.setAttribute(attribute, value);
   }
 
-  function setBreadcrumb(label) {
-    if (breadcrumbCurrent) breadcrumbCurrent.innerHTML = `<span aria-current="page">${escape(label)}</span>`;
+  // Para kits, o livro de origem entra na trilha: Início > Catálogo > Livro > Kit.
+  function setBreadcrumb(label, parent) {
+    if (!breadcrumbCurrent) return;
+    breadcrumbCurrent.querySelector('[data-breadcrumb-parent]')?.remove();
+    if (parent) {
+      const item = document.createElement('li');
+      item.className = 'breadcrumb-item';
+      item.dataset.breadcrumbParent = '';
+      item.innerHTML = `<a href="${productUrl(parent)}">${escape(parent.title)}</a>`;
+      breadcrumbCurrent.before(item);
+    }
+    breadcrumbCurrent.innerHTML = `<span aria-current="page">${escape(label)}</span>`;
   }
 
   function describe(item) {
     const lead = [item.description, item.tagline].find((text) => text && text.trim());
-    return `${item.title}, de ${item.author}${item.category ? `: ${item.category.toLowerCase()}` : ''}.${lead ? ` ${lead}` : ''}`;
+    return `${item.title}, de ${item.author}${genresOf(item).length ? `: ${genresOf(item).join(', ').toLowerCase()}` : ''}.${lead ? ` ${lead}` : ''}`;
   }
+
+  function parentOf(item) { return item.kit ? bySlug(item.kit.bookSlug) : null; }
 
   function absolute(path) { return `${site.url}/${path.replace(/^\//, '')}`; }
 
@@ -49,17 +64,18 @@
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Início', item: absolute('index.html') },
           { '@type': 'ListItem', position: 2, name: 'Catálogo', item: absolute('index.html#catalogo') },
-          { '@type': 'ListItem', position: 3, name: item.title, item: absolute(productUrl(item)) }
+          ...(parentOf(item) ? [{ '@type': 'ListItem', position: 3, name: parentOf(item).title, item: absolute(productUrl(parentOf(item))) }] : []),
+          { '@type': 'ListItem', position: parentOf(item) ? 4 : 3, name: item.title, item: absolute(productUrl(item)) }
         ]
       },
       {
         '@context': 'https://schema.org',
-        '@type': 'Book',
+        '@type': item.kit ? 'Product' : 'Book',
         name: item.title,
         url: absolute(productUrl(item)),
         author: { '@type': 'Person', name: author?.name || item.author },
         publisher: { '@type': 'Organization', name: site.name },
-        ...(item.category ? { genre: item.category } : {}),
+        ...(genresOf(item).length ? { genre: genresOf(item) } : {}),
         ...(item.images?.[0] ? { image: absolute(item.images[0].src) } : {}),
         ...(item.description ? { description: item.description } : {})
         // offers fica de fora até haver preço e disponibilidade oficiais.
@@ -115,7 +131,8 @@
 
   function availabilityOf(item) {
     if (item.purchasableInDemo) return { text: 'Disponível na sacola demonstrativa.', state: 'available' };
-    if (item.preSale) return { text: 'Pré-venda ainda não aberta.', state: 'soon' };
+    // A contagem regressiva não habilita compra: enquanto não houver integração e autorização, a página só informa.
+    if (item.preSale) return { text: 'Compra indisponível nesta prévia. Valor e abertura das vendas a confirmar pela editora.', state: 'soon' };
     return { text: 'Aguardando chegada. Preço, estoque e disponibilidade aguardam confirmação da editora.', state: 'soon' };
   }
 
@@ -132,7 +149,38 @@
           <div class="launch-unit"><span class="launch-number" data-countdown-unit="seconds">00</span><span class="launch-label">segundos</span></div>
         </div>
         <p class="launch-status" role="status" data-countdown-status></p>
+        <a class="text-link presale-guide-link" href="#como-funciona-pre-venda">Como funciona a pré-venda <span aria-hidden="true">↓</span></a>
       </section>`;
+  }
+
+  // Kit: dados da edição e relação completa dos brindes (kit.perks em catalog.js).
+  function kitMarkup(item) {
+    if (!item.kit) return '';
+    const facts = [['Livro', item.kit.bookTitle], ['Acabamento', item.binding], ['Corte', item.edge]].filter(([, value]) => value);
+    return `
+      <section class="kit-contents" aria-labelledby="kit-contents-title">
+        <h2 class="kit-contents-title" id="kit-contents-title">O que acompanha o kit</h2>
+        <dl class="kit-facts">${facts.map(([name, value]) => `<div><dt>${name}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
+        <h3 class="kit-perks-title">Brindes</h3>
+        <ul class="kit-perks">${item.kit.perks.map((perk) => `<li>${escape(perk)}</li>`).join('')}</ul>
+      </section>`;
+  }
+
+  // Escolha de edição: o livro e os kits ligados a ele se apontam entre si.
+  function editionsMarkup(item) {
+    const book = item.kit ? bySlug(item.kit.bookSlug) : item;
+    const kits = (book?.editions || []).map(bySlug).filter(Boolean);
+    if (!kits.length) return '';
+    const entries = [...(item.kit ? [book] : []), ...kits];
+    return `
+      <nav class="product-editions" aria-labelledby="editions-title">
+        <h2 class="product-minor-title" id="editions-title">Edições de ${escape(book.title)}</h2>
+        <ul class="editions-list">${entries.map((entry) => {
+          const current = entry.id === item.id;
+          const label = entry.kit ? entry.title : `${entry.title} · livro`;
+          return `<li>${current ? `<span class="edition-link is-current" aria-current="page">${escape(label)}</span>` : `<a class="edition-link" href="${productUrl(entry)}">${escape(label)}</a>`}</li>`;
+        }).join('')}</ul>
+      </nav>`;
   }
 
   function buyMarkup(item) {
@@ -150,10 +198,10 @@
           <button type="button" data-qty="1" aria-label="Aumentar quantidade">+</button>
         </div>
         <button class="button button-primary product-buy-button" type="button" data-add-to-cart>Adicionar à sacola <span aria-hidden="true">↗</span></button>`
-      : `<button class="button button-primary product-buy-button" type="button" disabled>${item.preSale ? 'Pré-venda em breve' : 'Indisponível no momento'}</button>`;
+      : `<button class="button button-primary product-buy-button" type="button" disabled>${item.preSale ? 'Compra indisponível nesta prévia' : 'Indisponível no momento'}</button>`;
     return `
       <div class="product-buy">
-        <div class="product-price-row"><span class="product-price-label">Preço</span>${price}</div>
+        <div class="product-price-row"><span class="product-price-label">${item.kit ? 'Valor sem frete' : 'Preço'}</span>${price}</div>
         <p class="product-availability is-${availability.state}"><span class="availability-dot" aria-hidden="true"></span>${escape(availability.text)}</p>
         <div class="product-actions-row">
           ${purchase}
@@ -169,11 +217,13 @@
         ${series ? `<p class="product-eyebrow eyebrow">${escape(series)}</p>` : ''}
         ${item.badge ? `<p class="product-badge">${escape(item.badge)}</p>` : ''}
         <h1 class="product-title" id="product-title">${escape(item.title)}</h1>
-        <p class="product-byline">por <a class="editorial-name" href="#sobre-autora" data-tab-link="author">${escape(item.author)}</a>${item.category ? `<span class="product-genre">${escape(item.category)}</span>` : ''}</p>
+        <p class="product-byline">por <a class="editorial-name" href="#sobre-autora" data-tab-link="author">${escape(item.author)}</a>${genresOf(item).map((genre) => `<span class="product-genre">${escape(genre)}</span>`).join('')}</p>
         ${item.description ? `<p class="product-lead">${escape(item.description)}</p>` : ''}
+        ${kitMarkup(item)}
         ${presaleMarkup(item)}
         ${buyMarkup(item)}
         <div class="product-shipping" data-shipping-mount></div>
+        ${editionsMarkup(item)}
       </div>`;
   }
 
@@ -218,12 +268,13 @@
     const rows = [
       ['Autora', item.author],
       ['Editora', site.name],
-      ['Gênero', known(item.category)],
+      ['Gêneros', genresOf(item).join(', ') || null],
       ['ISBN', known(item.isbn)],
       ['Número de páginas', known(item.pages)],
       ['Formato', 'Livro físico'],
       ['Dimensões', known(item.size)],
       ['Acabamento', known(item.binding)],
+      ...(item.edge ? [['Corte', item.edge]] : []),
       ['Idioma', known(item.language)],
       ['Data de lançamento', known(item.launch)]
     ];
@@ -388,7 +439,7 @@
     setMeta('meta[name="description"]', 'content', description);
     setMeta('meta[property="og:title"]', 'content', document.title);
     setMeta('meta[property="og:description"]', 'content', description);
-    setBreadcrumb(item.title);
+    setBreadcrumb(item.title, parentOf(item));
 
     root.innerHTML = `
       <article class="product-page section-wrap" aria-labelledby="product-title" data-product="${escape(item.slug)}">
@@ -397,14 +448,17 @@
           ${summaryMarkup(item)}
         </div>
         ${tabsMarkup(item)}
+        ${item.preSale ? '<section class="product-presale-guide" id="como-funciona-pre-venda" data-presale-guide></section>' : ''}
         ${relatedMarkup(item)}
       </article>`;
 
     const page = root.querySelector('.product-page');
+    if (item.kit?.frame) page.dataset.edition = item.kit.frame;
     if (item.tone?.accent) page.style.setProperty('--product-accent', item.tone.accent);
     if (item.tone?.glow) page.style.setProperty('--product-glow', item.tone.glow);
 
     window.InsoniaFrete?.mount(root.querySelector('[data-shipping-mount]'));
+    window.InsoniaPreVenda?.mount(root.querySelector('[data-presale-guide]'));
     setupGallery(item);
     setupTabs();
     setupStore(item);

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1a101d">
-  <meta name="description" content="Conheça a Editora Insônia, seu catálogo de livros físicos e a Trilogia Gargoyle de Sabine Vecchi, em uma prévia editorial da loja.">
+  <meta name="description" content="Conheça a Editora Insônia, os próximos lançamentos e a Trilogia Gargoyle de Sabine Vecchi, em uma prévia editorial da loja.">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Editora Insônia">
   <meta property="og:title" content="Editora Insônia — Histórias que não te deixam dormir">
-  <meta property="og:description" content="Conheça a editora e explore a prévia do catálogo de livros físicos.">
+  <meta property="og:description" content="Conheça a editora e os próximos lançamentos, em uma prévia da loja.">
   <meta property="og:image" content="https://marcelofraitag.github.io/editora-insonia/assets/22.jpg">
   <meta property="og:image:alt" content="Lua em um céu estrelado de tons roxos e magenta">
   <title>Editora Insônia — Histórias que não te deixam dormir</title>
@@ -28,6 +28,7 @@
   <script src="cards.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="efeitos.js" defer></script>
+  <script src="prevenda.js" defer></script>
   <script src="countdown.js" defer></script>
   <script src="autoras.js" defer></script>
 </head>
@@ -51,8 +52,12 @@
         <a href="#catalogo">Catálogo</a>
         <a href="#universo">Nosso universo</a>
         <a href="#informacoes">Informações</a>
+        <a class="nav-account" href="conta.html#entrar">Área do leitor</a>
       </nav>
       <div class="header-actions">
+        <a class="header-action account-shortcut" href="conta.html#entrar" aria-label="Área do leitor" title="Área do leitor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg>
+        </a>
         <button class="header-action favorites-shortcut" id="favorites-shortcut" type="button" aria-label="Ver livros favoritos">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
           <span class="header-action-text">Favoritos</span><span class="counter favorites-count" hidden>0</span>
@@ -96,7 +101,7 @@
     <!--
       Próximo lançamento: Não Descanse em Paz, de Júlia Lopes.
       A data da contagem regressiva vem somente de preSale.opensAt em catalog.js; o script preenche o <time>.
-      Horário provisório: 00h00 de Brasília (UTC−03:00), sujeito à confirmação da editora.
+      Abertura oficial: 10/12/2026, às 10h de Brasília (UTC−03:00).
     -->
     <section class="launch" id="lancamento" aria-labelledby="launch-title" data-countdown data-countdown-product="nao-descanse-em-paz">
       <div class="launch-inner section-wrap">
@@ -106,7 +111,7 @@
         <div class="launch-info">
           <p class="eyebrow">Próximo lançamento</p>
           <h2 id="launch-title">Não Descanse em Paz</h2>
-          <p class="launch-author"><span class="editorial-name">Júlia Lopes</span><span class="launch-genre">Romantasia dark</span></p>
+          <p class="launch-author"><span class="editorial-name">Júlia Lopes</span><span class="launch-genre">Dark Romance · Fantasia Sombria · Ficção</span></p>
           <p class="launch-quote">Quantas vidas você tem para perder?</p>
           <p class="launch-date">Pré-venda a partir de <time></time><span class="launch-pending" data-countdown-pending>Horário a confirmar pela editora</span></p>
           <div class="launch-timer" role="timer" aria-label="Tempo até a abertura da pré-venda" hidden>
@@ -125,14 +130,14 @@
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="hero-container">
         <div class="hero-copy">
-          <p class="eyebrow">Editora Insônia apresenta</p>
+          <p class="eyebrow">O lar dos leitores mais insones</p>
           <h1 id="hero-title">A noite é longa.<br> <em>As histórias também.</em></h1>
-          <p class="hero-description">Para quem se apaixona pelo perigo, se perde nos segredos e promete ler só mais um capítulo.</p>
+          <p class="hero-description">A noite é curta demais pra não se perder em mais um universo literário…</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#catalogo">Explorar livros físicos <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#lancamento">Conhecer os lançamentos <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#universo">Conhecer a editora <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-annotation">Seu próximo vício literário começa aqui.</p>
+          <p class="hero-annotation">Pros leitores que se apaixonam pelo perigo e prometem ler só mais um capítulo.</p>
         </div>
         <figure class="hero-art">
           <button class="hero-book-link" type="button" data-action="details" data-id="gargoyle-game-fisico" aria-label="Ver ficha de Gargoyle Game" aria-haspopup="dialog">
@@ -180,9 +185,12 @@
       <p class="catalog-disclaimer">Este catálogo é uma prévia, e a sacola apenas simula um pedido.</p>
     </section>
 
+    <!-- Como funciona a pré-venda: conteúdo oficial em INSOMNIA_PRESALE_GUIDE (catalog.js), montado por prevenda.js. -->
+    <section class="presale-guide-section" id="como-funciona-pre-venda" data-presale-guide></section>
+
     <section class="manifesto" id="universo" aria-labelledby="manifesto-title">
       <div class="manifesto-left"><span class="manifesto-ornament" aria-hidden="true">☽</span><p class="eyebrow">Quem somos</p><h2 id="manifesto-title">Feita para leitores que <em>vivem cada página.</em></h2><p>A Editora Insônia é um espaço para histórias que desafiam o óbvio. Universos intensos, personagens inesquecíveis e aquele capítulo que faz a noite virar manhã.</p><a href="#autoras" class="text-link">Conheça uma das nossas autoras <span aria-hidden="true">↗</span></a></div>
-      <div class="manifesto-right"><div class="manifesto-quote"><span aria-hidden="true">“</span><blockquote>Existem histórias que não terminam quando você fecha o livro.</blockquote><p>Elas continuam com você.</p></div><div class="moon-divider" aria-hidden="true">☾ ────── ✦ ────── ☽</div></div>
+      <div class="manifesto-right"><div class="manifesto-quote"><span aria-hidden="true">“</span><blockquote>Porque as melhores histórias não terminam às três da manhã.</blockquote><p>Elas continuam com você.</p></div><div class="moon-divider" aria-hidden="true">☾ ────── ✦ ────── ☽</div></div>
     </section>
 
     <!--
@@ -275,7 +283,7 @@
       <div class="section-wrap">
         <div class="section-intro slim"><div><p class="eyebrow">A experiência</p><h2 id="info-title">Uma loja para a <em>vida real.</em></h2><p>Explore os livros e experimente a sacola nesta prévia da loja.</p></div></div>
         <div class="info-grid">
-          <article class="info-tile"><span aria-hidden="true">01</span><div><h3>Escolha seus livros</h3><p>Catálogo físico, preços, detalhes e favoritos, com gestão de produtos pelo painel da editora.</p></div></article>
+          <article class="info-tile"><span aria-hidden="true">01</span><div><h3>Escolha seus livros</h3><p>Lançamentos, detalhes e favoritos, com gestão de produtos pelo painel da editora.</p></div></article>
           <article class="info-tile"><span aria-hidden="true">02</span><div><h3>Monte sua sacola</h3><p>Quantidades, subtotal e resumo do pedido. A sacola de demonstração fica salva neste navegador.</p></div></article>
           <article class="info-tile"><span aria-hidden="true">03</span><div><h3>Finalize com segurança</h3><p>Frete, pagamento e pedidos estarão disponíveis na loja oficial.</p></div></article>
         </div>
@@ -294,7 +302,7 @@
   <footer class="site-footer">
     <div class="footer-top section-wrap">
       <div class="footer-identity"><a class="brand footer-brand" href="#inicio"><img src="assets/insomnia-logotype.svg" alt="Editora Insônia"></a><p>Para quem se perde nas páginas<br>e se encontra na madrugada.</p></div>
-      <div class="footer-links"><h3>Explorar</h3><a href="#inicio">Início</a><a href="#catalogo">Livros físicos</a><a href="#universo">A editora</a><a href="#autoras">Autoras</a></div>
+      <div class="footer-links"><h3>Explorar</h3><a href="#inicio">Início</a><a href="#lancamento">Livros</a><a href="#universo">A editora</a><a href="#autoras">Autoras</a></div>
       <div class="footer-links"><h3>Loja oficial</h3><span>Informações de compra e atendimento estarão disponíveis na loja oficial.</span></div>
       <div class="footer-quote">Leia até tarde.<br><em>Sonhe mais alto.</em><span aria-hidden="true">✶</span></div>
     </div>

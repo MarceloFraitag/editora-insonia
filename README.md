@@ -1,6 +1,6 @@
 # Editora Insônia
 
-Prévia do catálogo de livros físicos da Editora Insônia, feita em HTML, CSS e JavaScript. A primeira dobra é a seção do próximo lançamento, *Não Descanse em Paz*, de Júlia Lopes, com contagem regressiva. Em seguida vêm a mensagem institucional sobre o banner estrelado oficial, com o destaque de Gargoyle Game em 2027, e o catálogo. O catálogo tem busca, filtros, favoritos, cartas de tarô interativas e uma sacola de demonstração.
+Prévia da loja da Editora Insônia, feita em HTML, CSS e JavaScript. A primeira dobra é a seção do próximo lançamento, *Não Descanse em Paz*, de Júlia Lopes, com contagem regressiva. Em seguida vêm a mensagem institucional sobre o banner estrelado oficial, com o destaque de Gargoyle Game em 2027, e o catálogo. O catálogo tem busca, filtros, favoritos, cartas de tarô interativas e uma sacola de demonstração.
 
 ## Rodar localmente
 
@@ -119,4 +119,4 @@ A seção `#catalogo` da página inicial (os três cards da Trilogia Gargoyle) e
 
 **Para reativar:** em `index.html`, remova o atributo `hidden` de `<section class="catalog-section section-wrap" id="catalogo" … hidden>`. Nada mais precisa mudar.
 
-Enquanto oculta, os links internos para `#catalogo` (menu, botão “Explorar livros físicos”, rodapé, biografia de Sabine, chat e “Voltar ao catálogo” em `produto.html`) não têm destino visível.
+Enquanto oculta, os links internos para `#catalogo` (menu, biografia de Sabine, chat e “Voltar ao catálogo” em `produto.html`) não têm destino visível.
