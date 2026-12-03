@@ -40,6 +40,33 @@ window.INSOMNIA_AUTHORS = Object.freeze({
   }
 });
 
+// Como funciona a pré-venda: texto oficial da editora, usado pela página inicial e pelas páginas de produto
+// (prevenda.js). O prazo de 60 dias úteis é o destaque da seção.
+window.INSOMNIA_PRESALE_GUIDE = Object.freeze({
+  title: 'Como funciona a pré-venda da Insônia?',
+  lead: 'Sua próxima noite em claro começa aqui. 🌙',
+  intro: 'Na pré-venda, você garante seu exemplar antes mesmo de ele ser produzido. Isso significa que a sua história ainda vai passar pela gráfica antes de chegar às suas mãos. Antes de garantir seu livro, confira como tudo funciona:',
+  steps: [
+    { icon: 'mail', title: 'Confira seus dados e escolha um e-mail que você acompanha.', text: 'É por ele que vamos enviar as informações sobre o seu pedido. Na hora da compra, confira também seu nome, endereço completo e demais dados.' },
+    { icon: 'calendar', title: 'Fique de olho na previsão do seu pedido.', text: 'Após finalizar a compra, você receberá a previsão de entrega. Confira também as datas de início e encerramento da pré-venda na página do produto.' },
+    {
+      icon: 'hourglass',
+      title: 'A contagem começa quando a pré-venda termina.',
+      text: 'Os envios começam 60 dias úteis após o encerramento da pré-venda, independentemente do dia em que você fez a compra. Sábados, domingos e feriados não entram nessa conta.',
+      note: 'Lembre-se: esse é o prazo para o início dos envios. Depois da postagem, ainda é necessário considerar o tempo de transporte até o seu endereço.',
+      highlight: { value: '60', unit: 'dias úteis', caption: 'após o encerramento da pré-venda, para o início dos envios' }
+    },
+    { icon: 'truck', title: 'Livro a caminho? O rastreio chega por e-mail.', text: 'Assim que seu pedido for enviado, você receberá o código de rastreamento para acompanhar cada etapa até a entrega.' }
+  ],
+  closing: 'Depois, é escolher um cantinho para ler e se preparar pra perder o sono junto com a IN!'
+});
+
+// Abertura oficial da pré-venda: 10/12/2026, às 10h de Brasília. Única configuração da data: a home, as páginas
+// de produto e os kits leem daqui. O prazo de envio (60 dias úteis) só conta a partir do encerramento, ainda não informado.
+const PRESALE_OPENS_AT = '2026-12-10T10:00:00-03:00';
+
+const NDEP_SYNOPSIS = 'Cassandra Villani sabe melhor do que ninguém o quanto uma obsessão pode custar. Apaixonada por um colega desde o início da faculdade, ela acredita que finalmente terá sua chance quando ele se senta ao seu lado em uma festa de república. Mas o que deveria ser a realização de um desejo antigo se transforma em humilhação pública — e algo dentro dela se rompe.\n\nImpulsiva, ferida e tomada por um sentimento que não reconhece em si mesma, Cassandra reage. O ataque é rápido. A fuga, desesperada. E, na manhã seguinte, ela tenta se convencer de que o pior já passou.\n\nAfinal, os mortos não podem se levantar de suas sepulturas.\n\nMas ele pode.\n\nSong Hyuk está de volta, disposto a derramar sangue, e parece tão obcecado por Cassandra quanto ela um dia foi por ele. Num jogo de gato e rato, até onde vai o limite entre vingança e amor quando nenhum dos dois sabe diferenciar uma coisa da outra?';
+
 // Catálogo demo. Preços em centavos. listed: false tira o livro da grade, mas mantém a página.
 window.INSOMNIA_CATALOG = Object.freeze([
   {
@@ -139,12 +166,14 @@ window.INSOMNIA_CATALOG = Object.freeze([
     authorId: 'julia-lopes',
     series: null,
     volume: null,
-    category: 'Romantasia dark',
+    category: 'Dark Romance, Fantasia Sombria e Ficção',
+    genres: ['Dark Romance', 'Fantasia Sombria', 'Ficção'],
     badge: 'Próximo lançamento · Pré-venda',
     tagline: 'Quantas vidas você tem para perder?',
     description: 'Quantas vidas você tem para perder?',
     details: '',
-    synopsis: null,
+    synopsis: NDEP_SYNOPSIS,
+    editions: ['kit-gumiho', 'kit-zumbi'],
     tone: { accent: '#f18bb0', glow: '#8f1530' },
     images: [
       {
@@ -155,9 +184,8 @@ window.INSOMNIA_CATALOG = Object.freeze([
         alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
       }
     ],
-    // Única fonte da data da pré-venda: usada pela página inicial e pela página do produto.
-    // Horário provisório (00h00 de Brasília), sujeito à confirmação da editora.
-    preSale: { opensAt: '2026-12-12T00:00:00-03:00', timeConfirmed: false },
+    // Única fonte da data da pré-venda: usada pela página inicial e pela página do produto (ver PRESALE_OPENS_AT).
+    preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
     pages: null,
     launch: null,
     size: null,
@@ -168,5 +196,122 @@ window.INSOMNIA_CATALOG = Object.freeze([
     listed: false,
     artwork: 'cover',
     order: 4
+  },
+  {
+    id: 'kit-gumiho-fisico',
+    slug: 'kit-gumiho',
+    sku: 'PENDENTE-KIT-GUMIHO',
+    title: 'Kit Gumiho — Edição de Luxo',
+    author: 'Júlia Lopes',
+    authorId: 'julia-lopes',
+    series: null,
+    volume: null,
+    category: 'Dark Romance, Fantasia Sombria e Ficção',
+    genres: ['Dark Romance', 'Fantasia Sombria', 'Ficção'],
+    badge: 'Edição de luxo · Pré-venda',
+    tagline: 'Quantas vidas você tem para perder?',
+    description: 'Quantas vidas você tem para perder?',
+    details: '',
+    synopsis: NDEP_SYNOPSIS,
+    // Kit de Não Descanse em Paz. A capa oficial do livro é a única imagem disponível; a arte oficial do
+    // kit e dos brindes deve ser cadastrada em images quando a editora enviar.
+    kit: {
+      bookSlug: 'nao-descanse-em-paz',
+      bookTitle: 'Não Descanse em Paz',
+      edition: 'Edição de Luxo',
+      frame: 'luxo',
+      perks: [
+      '2 pôsteres',
+      '3 cards A6',
+      '5 cartas de tarô personalizadas',
+      '1 photocard Hyuk',
+      '1 ímã de geladeira',
+      '1 ecobag',
+      '1 cartela de adesivos',
+      '1 marcador em formato de caixão',
+      '1 marcador ilustrado frente e verso'
+      ]
+    },
+    binding: 'Capa dura',
+    edge: 'Pintura trilateral',
+    tone: { accent: '#d9a441', glow: '#5a1030' },
+    images: [
+      {
+        src: 'assets/NDEP-CAPA.webp',
+        srcset: 'assets/NDEP-CAPA-900.webp 900w, assets/NDEP-CAPA.webp 1750w',
+        width: 1750,
+        height: 2527,
+        alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
+      }
+    ],
+    // Mesma data do livro (PRESALE_OPENS_AT). A contagem não habilita compra: vendas só abrem com a integração e a autorização da editora:
+    // sem preço e com purchasableInDemo: false, a página não oferece compra.
+    preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
+    pages: null,
+    launch: null,
+    size: null,
+    priceCents: null,
+    priceIsExample: false,
+    purchasableInDemo: false,
+    comingSoon: true,
+    listed: false,
+    artwork: 'cover',
+    order: 5
+  },
+  {
+    id: 'kit-zumbi-fisico',
+    slug: 'kit-zumbi',
+    sku: 'PENDENTE-KIT-ZUMBI',
+    title: 'Kit Zumbi — Edição Brochura',
+    author: 'Júlia Lopes',
+    authorId: 'julia-lopes',
+    series: null,
+    volume: null,
+    category: 'Dark Romance, Fantasia Sombria e Ficção',
+    genres: ['Dark Romance', 'Fantasia Sombria', 'Ficção'],
+    badge: 'Edição brochura · Pré-venda',
+    tagline: 'Quantas vidas você tem para perder?',
+    description: 'Quantas vidas você tem para perder?',
+    details: '',
+    synopsis: NDEP_SYNOPSIS,
+    // Kit de Não Descanse em Paz. A capa oficial do livro é a única imagem disponível; a arte oficial do
+    // kit e dos brindes deve ser cadastrada em images quando a editora enviar.
+    kit: {
+      bookSlug: 'nao-descanse-em-paz',
+      bookTitle: 'Não Descanse em Paz',
+      edition: 'Edição Brochura',
+      frame: 'brochura',
+      perks: [
+      '1 pôster',
+      '3 cards A6',
+      'Photocard Hyuk',
+      'Marcador ilustrado frente e verso'
+      ]
+    },
+    binding: 'Capa brochura',
+    edge: 'Sem pintura',
+    tone: { accent: '#f18bb0', glow: '#8f1530' },
+    images: [
+      {
+        src: 'assets/NDEP-CAPA.webp',
+        srcset: 'assets/NDEP-CAPA-900.webp 900w, assets/NDEP-CAPA.webp 1750w',
+        width: 1750,
+        height: 2527,
+        alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
+      }
+    ],
+    // Mesma data do livro (PRESALE_OPENS_AT). A contagem não habilita compra: vendas só abrem com a integração e a autorização da editora:
+    // sem preço e com purchasableInDemo: false, a página não oferece compra.
+    preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
+    pages: null,
+    launch: null,
+    size: null,
+    priceCents: null,
+    priceIsExample: false,
+    purchasableInDemo: false,
+    comingSoon: true,
+    listed: false,
+    artwork: 'cover',
+    order: 6
   }
 ]);

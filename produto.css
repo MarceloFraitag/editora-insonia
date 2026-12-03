@@ -87,6 +87,39 @@
 .shipping-placeholder{margin:0;color:var(--muted);font:400 13px/1.6 var(--font-body)}
 .shipping-placeholder.is-error{color:var(--pink)}
 
+/* Guia da pré-venda dentro da página de produto */
+.product-presale-guide{margin-top:clamp(52px,7vw,92px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-height) + 16px)}
+.product-presale-guide .presale-step{background:var(--theme-surface)}
+.presale-guide-link{margin-top:10px}
+
+/* Kits: relação de brindes e escolha de edição */
+.kit-contents{margin:26px 0 0;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:8px;background:var(--theme-surface)}
+.kit-contents-title{margin:0 0 14px;font:400 19px/1.35 var(--font-heading)}
+.kit-facts{display:grid;gap:0;margin:0 0 18px;border-top:1px solid var(--line)}
+.kit-facts>div{display:grid;grid-template-columns:minmax(96px,.35fr) 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font:400 14px/1.6 var(--font-body)}
+.kit-facts dt{color:var(--muted)}
+.kit-facts dd{margin:0}
+.kit-perks-title{margin:0 0 8px;color:var(--pink);font:500 13px/1.5 var(--font-body);letter-spacing:.03em}
+.kit-perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:0;padding:0;list-style:none}
+.kit-perks li{position:relative;padding-left:20px;font:400 14px/1.6 var(--font-body)}
+.kit-perks li::before{content:"✦";position:absolute;left:0;top:.1em;color:var(--product-accent);font-size:11px}
+.product-editions{margin-top:28px;padding-top:6px}
+.editions-list{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none}
+.edition-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--control-line);border-radius:999px;font:400 13px/1.4 var(--font-body);transition:border-color .2s,background-color .2s}
+a.edition-link:hover{border-color:var(--pink);background:var(--theme-hover)}
+.edition-link.is-current{border-color:var(--product-accent);color:var(--cream);font-weight:500}
+
+/* Edição de luxo (Gumiho): moldura dupla e filete dourado. Edição brochura (Zumbi): moldura simples e rosa, sem perder a identidade do livro. */
+[data-edition="luxo"] .gallery-stage{outline:1px solid var(--product-accent);outline-offset:-9px;border-color:var(--product-accent)}
+[data-edition="luxo"] .kit-contents{border-color:var(--product-accent);outline:1px solid var(--line);outline-offset:4px}
+[data-edition="luxo"] .product-badge{background:color-mix(in srgb,var(--product-accent) 16%,transparent)}
+[data-edition="brochura"] .gallery-stage{border-color:var(--product-accent)}
+[data-edition="brochura"] .kit-contents{border-color:var(--product-accent)}
+@media(max-width:600px){
+  .kit-perks{grid-template-columns:minmax(0,1fr)}
+  .kit-facts>div{grid-template-columns:minmax(0,1fr);gap:0}
+}
+
 /* Abas */
 .product-info{margin-top:clamp(44px,6vw,80px)}
 .tab-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}

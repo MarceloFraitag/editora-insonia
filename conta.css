@@ -1,0 +1,49 @@
+/* Área do leitor (conta.html). Usa as variáveis e os componentes de styles.css e produto.css (breadcrumb em produto.css). */
+.account{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:0;margin-block:clamp(32px,5vw,72px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--theme-surface)}
+.account-aside{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(32px,5vw,64px);background:var(--brand-purple);color:#fbf3f6;text-align:center;overflow:hidden}
+.account-aside::before{content:"";position:absolute;inset:16px;border:1px solid #d7cfff40;pointer-events:none}
+.account-ornament{position:absolute;right:6%;top:-18px;font-size:150px;line-height:1;color:var(--brand-lavender);opacity:.1}
+.account-aside-title{position:relative;margin:0;max-width:16ch;font:400 clamp(22px,2.6vw,32px)/1.35 var(--font-heading);text-wrap:balance}
+.account-aside-text{position:relative;margin:0;max-width:30ch;color:var(--brand-lavender);font:400 15px/1.7 var(--font-body)}
+.account-divider{position:relative;color:var(--brand-lavender);font-size:13px;opacity:.8}
+
+.account-panel{padding:clamp(28px,5vw,64px);min-width:0}
+.account-view{max-width:440px;margin-inline:auto}
+.account-title{margin:0 0 10px;font:400 clamp(26px,3.2vw,36px)/1.25 var(--font-heading);letter-spacing:-.012em;text-wrap:balance}
+.account-title:focus{outline:none}
+.account-title:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
+.account-lead{margin:0 0 28px;color:var(--muted);font:400 15px/1.7 var(--font-body)}
+.account-form{display:grid;gap:18px}
+
+.field-label{display:block;margin-bottom:6px;color:var(--cream);font:500 13px/1.4 var(--font-body)}
+.field-box{position:relative;display:flex;align-items:center}
+.field-icon{position:absolute;left:14px;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+.field-icon svg{width:18px;height:18px;stroke-width:1.5}
+.field-input{width:100%;min-width:0;min-height:48px;padding:0 48px 0 44px;border:1px solid var(--control-line);border-radius:var(--control-radius);background:transparent;color:var(--cream);font:400 16px/1.4 var(--font-body)}
+.field-input:focus{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--pink)}
+.field-input:user-invalid{border-color:var(--pink)}
+.field-toggle{position:absolute;right:2px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--muted);border-radius:50%}
+.field-toggle:hover{color:var(--pink)}
+.field-toggle svg{width:20px;height:20px;stroke-width:1.5}
+.field-toggle.is-visible{color:var(--pink)}
+
+.account-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);font:400 14px/1.4 var(--font-body);cursor:pointer}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--color-cta)}
+.account-notice{margin:0;padding:12px 14px;border:1px dashed var(--pink);border-radius:6px;color:var(--cream);font:400 14px/1.6 var(--font-body)}
+.account-submit{width:100%}
+.account-soon{margin:0;color:var(--muted);font:400 12px/1.6 var(--font-body);text-align:center}
+.account-switch{margin:22px 0 0;color:var(--muted);font:400 14px/1.6 var(--font-body)}
+.account-home{margin-top:6px}
+
+@media(max-width:900px){
+  .account{grid-template-columns:minmax(0,1fr)}
+  .account-aside{padding:28px var(--gutter)}
+  .account-aside-text,.account-divider{display:none}
+  .account-ornament{font-size:96px}
+}
+@media(max-width:600px){
+  .breadcrumb-list{font-size:12px}
+  .account{margin-block:0 32px;border-inline:0;border-radius:0;width:100%}
+  .account-panel{padding:28px var(--gutter) 36px}
+}
