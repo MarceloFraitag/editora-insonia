@@ -377,6 +377,8 @@ main{background:var(--atmosphere),var(--theme-page)}
 .authors.is-open .authors-panel{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
 .authors-panel-inner{min-height:0;overflow:hidden;padding:0 6px;margin-inline:-6px;opacity:0;transition:opacity .4s ease}
 .authors.is-open .authors-panel-inner{opacity:1;transition-delay:.12s}
+.authors-credit{max-width:60ch;margin:22px auto 0;color:var(--muted);font:400 12px/1.6 var(--font-body);text-align:center;opacity:.85}
+.authors-credit+.authors-collapse{margin-top:12px}
 .authors-collapse{display:flex;margin:22px auto 0}
 
 /* Cartões: cada .author-card dissolve na grade para que o botão fique na linha 1 e a biografia, na linha 2.
@@ -427,12 +429,6 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-bio p:not(.author-bio-label){margin:0 0 18px;color:var(--muted);font:400 16px/1.8 var(--font-body)}
 .author-bio .author-bio-pending{opacity:.85}
 .author-bio-text p:last-child{margin-bottom:0}
-.author-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:22px}
-.author-bio .author-bio-highlight{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.author-bio-highlight small{color:var(--pink);font:500 12px/1.4 var(--font-body);letter-spacing:.04em}
-.author-bio-highlight strong{color:var(--cream);font:400 20px/1.35 var(--font-heading)}
-.author-bio-highlight span{font-size:14px}
-.author-bio .author-bio-credit{font-size:12px;opacity:.8;margin-bottom:10px}
 .author-bio-close{justify-self:start;margin-top:22px;margin-bottom:0}
 /* Instagram ao fim da biografia: botão secundário discreto, largura do conteúdo */
 .author-bio p.author-social{display:flex;margin:24px 0 0}
@@ -443,8 +439,7 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-instagram:hover,.author-instagram:focus-visible{border-color:var(--pink);background:var(--theme-hover);color:var(--pink)}
 .author-instagram:hover svg.ext,.author-instagram:focus-visible svg.ext{opacity:1;transform:translate(2px,-2px)}
 .author-instagram:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.author-bio .author-social+.author-actions{margin-top:16px}
-.author-bio .author-social+.author-bio-close,.author-bio .author-actions+.author-bio-highlight{margin-top:20px}
+.author-bio .author-social+.author-bio-close{margin-top:20px}
 @media(prefers-reduced-motion:reduce){.author-instagram,.author-instagram svg.ext{transition:none}}
 /* Pré-lançamento do e-commerce */
 .info-section{padding-block:var(--section-space);background:var(--theme-surface);border-top:1px solid var(--line)}
