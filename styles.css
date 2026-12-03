@@ -398,14 +398,21 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-emblem{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:50% 50% 2px 2px;background:var(--theme-panel)}
 .author-emblem picture,.author-emblem img{display:block;width:100%;height:100%}
 .author-emblem img{object-fit:cover;object-position:50% 28%}
+/* Enquadramento individual: --zoom e --ox/--oy (origem do zoom) mantêm o rosto no mesmo lugar do arco, sem distorcer a arte. */
+.author-emblem img{position:absolute;inset:0;transform:scale(var(--zoom,1));transform-origin:var(--ox,50%) var(--oy,50%)}
+.author-emblem[data-author="raissa-sodre"] img{--zoom:1.7;--ox:51%;--oy:0%;object-position:50% 0%}
+.author-emblem[data-author="julia-lopes"] img{--zoom:1.7;--ox:50%;--oy:0%;object-position:50% 0%}
 /* Emblema provisório: o monograma da editora, na cor do tema. Remova .is-placeholder ao receber o ícone oficial. */
 .author-emblem.is-placeholder::before{content:"";position:absolute;inset:30% 20%;background:var(--pink);opacity:.75;-webkit-mask:url("assets/brand/insomnia-eye.svg") center/contain no-repeat;mask:url("assets/brand/insomnia-eye.svg") center/contain no-repeat}
 .author-name{margin-top:16px;font:400 clamp(18px,1.6vw,21px)/1.3 var(--font-heading)}
 .author-ornament{position:relative;display:block;width:92px;height:9px;margin:11px 0 14px;background:linear-gradient(var(--pink),var(--pink)) left center/33px 1px no-repeat,linear-gradient(var(--pink),var(--pink)) right center/33px 1px no-repeat;opacity:.9}
 .author-ornament::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);background:var(--pink)}
 .author-more{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding:5px 7px 5px 13px;border:1px solid color-mix(in srgb,var(--color-accent-soft) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--color-accent-soft) 12%,transparent);color:var(--color-accent-soft);font:500 13px/1.4 var(--font-body);transition:border-color .35s ease,color .35s ease,background-color .35s ease}
-.author-more-icon{display:grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font:400 15px/1 var(--font-body);transition:transform .35s ease,border-color .3s}
-.author-card-button[aria-expanded="true"] .author-more-icon{transform:rotate(45deg);border-color:var(--pink)}
+.author-more-icon{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;transition:border-color .3s}
+.author-more-icon svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.author-more-icon .v{transform-box:fill-box;transform-origin:center;transition:transform .35s ease,opacity .25s ease}
+.author-card-button[aria-expanded="true"] .author-more-icon{border-color:var(--pink)}
+.author-card-button[aria-expanded="true"] .author-more-icon .v{transform:scaleY(0);opacity:0}
 .author-card-button:focus-visible{outline-offset:5px}
 
 /* Biografia: painel editorial abaixo dos cartões; só um fica aberto por vez. */
@@ -427,6 +434,18 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-bio-highlight span{font-size:14px}
 .author-bio .author-bio-credit{font-size:12px;opacity:.8;margin-bottom:10px}
 .author-bio-close{justify-self:start;margin-top:22px;margin-bottom:0}
+/* Instagram ao fim da biografia: botão secundário discreto, largura do conteúdo */
+.author-bio p.author-social{display:flex;margin:24px 0 0}
+.author-instagram{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border:1px solid color-mix(in srgb,var(--color-accent-soft) 55%,transparent);border-radius:999px;background:transparent;color:var(--cream);font:500 14px/1 var(--font-body);text-decoration:none;transition:border-color .3s ease,background-color .3s ease,color .3s ease}
+.author-instagram svg{flex:none;display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.author-instagram svg .dot{fill:currentColor;stroke:none}
+.author-instagram svg.ext{width:15px;height:15px;opacity:.75;transition:transform .3s ease,opacity .3s ease}
+.author-instagram:hover,.author-instagram:focus-visible{border-color:var(--pink);background:var(--theme-hover);color:var(--pink)}
+.author-instagram:hover svg.ext,.author-instagram:focus-visible svg.ext{opacity:1;transform:translate(2px,-2px)}
+.author-instagram:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.author-bio .author-social+.author-actions{margin-top:16px}
+.author-bio .author-social+.author-bio-close,.author-bio .author-actions+.author-bio-highlight{margin-top:20px}
+@media(prefers-reduced-motion:reduce){.author-instagram,.author-instagram svg.ext{transition:none}}
 /* Pré-lançamento do e-commerce */
 .info-section{padding-block:var(--section-space);background:var(--theme-surface);border-top:1px solid var(--line)}
 .section-intro.slim{margin-bottom:35px}.section-intro.slim h2{font-size:clamp(26px,3vw,38px)}
@@ -785,7 +804,7 @@ main{background:var(--atmosphere),var(--theme-page)}
 .faq-items summary>span{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--control-line);border-radius:50%;font:400 20px/1 var(--font-body);transition:transform .35s,border-color .35s,background .35s}
 .faq-items details[open] summary>span{background:var(--theme-panel);border-color:var(--pink)}
 .faq-items details p{padding:0 44px 4px 14px;font-size:15px;line-height:1.78}
-@media (prefers-reduced-motion: reduce){.authors-toggle,.authors-toggle::before,.authors-panel,.authors-panel-inner,.authors-toggle-icon,.author-bio,.author-bio-inner,.author-card-button,.author-more-icon{transition:none}}
+@media (prefers-reduced-motion: reduce){.authors-toggle,.authors-toggle::before,.authors-panel,.authors-panel-inner,.authors-toggle-icon,.author-bio,.author-bio-inner,.author-card-button,.author-more-icon,.author-more-icon .v{transition:none}}
 @media (prefers-reduced-motion: no-preference){.faq-items details[open] p{animation:revela .45s ease both}}
 @keyframes revela{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 

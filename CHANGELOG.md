@@ -1,5 +1,15 @@
 # Histórico
 
+## Ilustrações e Instagram das autoras
+
+- Ilustrações oficiais de Júlia Lopes e Raissa Sodré em `assets/autoras/` (originais, sem edição). Enquadramento individual por `--zoom`/`--ox`/`--oy` em `styles.css` (`.author-emblem[data-author]`).
+- Instagram ao fim de cada biografia (ícone + @usuário, nova aba, `rel="noopener noreferrer"`). Júlia e Raissa ficam só na home; Sabine mantém o perfil já cadastrado.
+
+## Detalhes da edição
+
+- Nova seção “Detalhes da edição” na página de produto, entre a área de compra e as abas. Três diferenciais em linha (empilhados no celular), ícone acima, sem cards. Dados: `features` opcional em `catalog.js` (`icon`, `label`, `title`, `text`); sem ele, deriva de `binding`, `edge` e `kit.perks`. Sem dados, a seção não aparece.
+- Ícones em `assets/icons/edicao/` (`eye.svg`, `book.svg`, `spell-book.svg`): **pendentes**, ver `LEIAME.md` na pasta.
+
 ## Autenticação com Firebase
 
 - Login e cadastro por e-mail e senha, acesso com Google, confirmação de e-mail, recuperação de senha, sessão persistente, logout e tela “Minha conta” com os dados reais da conta (`auth-firebase.js`, `firebase-config.js`, `conta.js`).
