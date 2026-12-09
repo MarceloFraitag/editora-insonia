@@ -1,11 +1,21 @@
 /* Contagem regressiva do próximo lançamento, usada na página inicial e na página do produto.
    A data vem de preSale.opensAt do livro em catalog.js (única fonte): o bloco [data-countdown]
-   indica o livro em data-countdown-product, e o script preenche o <time> da data. */
+   indica o livro em data-countdown-product, e o script preenche o <time> da data.
+   O relógio é o mesmo dos banners e do FAQ: InsoniaLoja.now() (relógio do servidor da loja quando conectada; relógio do
+   aparelho só enquanto não houver loja). Ao chegar a data, a mensagem final depende do estado real da loja. */
 (() => {
   'use strict';
 
-  // Mensagem exibida quando o prazo termina. A contagem nunca mostra valores negativos.
-  const FINISHED_MESSAGE = 'Chegou o dia da pré-venda!';
+  // Mensagens exibidas quando o prazo termina. A contagem nunca mostra valores negativos, e a mensagem só diz que a
+  // pré-venda abriu quando a loja confirma; do contrário, informa o que é verdade.
+  const loja = window.InsoniaLoja;
+  const clock = () => (loja ? loja.now() : Date.now());
+  const finishedMessage = () => {
+    const phase = loja?.state.phase;
+    if (phase === 'open') return 'Chegou o dia da pré-venda!';
+    if (phase === 'unavailable') return 'A data de abertura chegou, mas as compras por este site ainda não estão liberadas.';
+    return 'Chegou o dia da pré-venda!';
+  };
 
   const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
   const dateFormat = new Intl.DateTimeFormat('pt-BR', {
@@ -43,10 +53,16 @@
       if (element.textContent !== value) element.textContent = value;
       remaining %= seconds;
     }
+    if (countdown.finished && now < countdown.deadline) {
+      // O relógio do servidor chegou depois do do aparelho e mostra que a data ainda não passou: volta a contar.
+      countdown.finished = false;
+      countdown.status.textContent = '';
+      countdown.section.classList.remove('is-finished');
+    }
     if (now >= countdown.deadline && !countdown.finished) {
       countdown.finished = true;
       countdown.timer.hidden = true;
-      countdown.status.textContent = FINISHED_MESSAGE;
+      countdown.status.textContent = finishedMessage();
       countdown.section.classList.add('is-finished');
     } else if (!countdown.finished) {
       countdown.timer.hidden = false;
@@ -54,7 +70,7 @@
   }
 
   function update() {
-    const now = Date.now();
+    const now = clock();
     countdowns.forEach((countdown) => render(countdown, now));
     return countdowns.some(({ finished }) => !finished);
   }
@@ -64,8 +80,14 @@
   function schedule() {
     window.clearTimeout(timeout);
     if (!update()) return;
-    timeout = window.setTimeout(schedule, 1000 - (Date.now() % 1000) + 20);
+    timeout = window.setTimeout(schedule, 1000 - (clock() % 1000) + 20);
   }
+
+  // O estado da loja pode mudar depois da contagem terminar (resposta do servidor, abertura efetiva): atualiza a mensagem.
+  window.addEventListener('insonia:loja', () => {
+    countdowns.filter(({ finished }) => finished).forEach((countdown) => { countdown.status.textContent = finishedMessage(); });
+    schedule();
+  });
 
   schedule();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });

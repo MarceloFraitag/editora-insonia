@@ -1,6 +1,13 @@
-# Autenticação com Firebase
+# Autenticação com Firebase (opcional e DESLIGADA)
 
-A Área do leitor (`conta.html`) usa o Firebase Authentication em **um único projeto** da Editora Insônia, sem Firestore nem outro banco de dados. Há login e cadastro por e-mail e senha, acesso com Google, confirmação de e-mail, recuperação de senha, sessão persistente, logout e a tela “Minha conta” com os dados reais do leitor (nome, e-mail, status da confirmação, método de acesso e data de criação).
+> **Decisão de 08/12/2026:** a conta de cliente definitiva é a do **WooCommerce** (um só cadastro, um só histórico de pedidos). Por isso o Firebase **não está configurado** (`firebase-config.js` vazio) e **não deve ser ligado junto** com a conta da loja: criaria um segundo cadastro de clientes que não conversa com os pedidos. Com a loja conectada, `conta.html` mostra só a passagem para a conta da loja (e, com `firebase-config.js` vazio, o SDK do Firebase nem é carregado). Veja [ARQUITETURA-COMERCIAL.md](ARQUITETURA-COMERCIAL.md).
+>
+> **Diagnóstico do código:** `auth-firebase.js` (SDK 10.14.1 via gstatic, carregado só com a configuração preenchida) expõe `window.InsoniaAuth`; `conta.js` só usa essa interface. **Nunca foi executado contra um projeto Firebase real nem contra o emulador** nesta consolidação: o texto abaixo descreve o desenho, não uma validação. O envio real de e-mails de confirmação/recuperação dependeria do projeto Firebase (não existe) e não foi testado.
+>
+> Mantido como referência e como possível login complementar, mediante autorização. Para testar sem serviço real, use o Firebase Auth Emulator.
+
+
+Se a camada fosse ligada, a Área do leitor (`conta.html`, sem loja conectada) usaria o Firebase Authentication em **um único projeto** da Editora Insônia, sem Firestore nem outro banco de dados. Há login e cadastro por e-mail e senha, acesso com Google, confirmação de e-mail, recuperação de senha, sessão persistente, logout e a tela “Minha conta” com os dados reais do leitor (nome, e-mail, status da confirmação, método de acesso e data de criação).
 
 ## Arquivos
 

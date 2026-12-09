@@ -14,10 +14,12 @@
 .field-icon svg{width:18px;height:18px;stroke-width:1.5}
 .field-input{width:100%;min-width:0;min-height:48px;padding:0 48px 0 44px;border:1px solid var(--control-line);border-radius:var(--control-radius);background:transparent;color:var(--cream);font:400 16px/1.4 var(--font-body)}
 .field-input:focus{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--pink)}
-.field-input:user-invalid{border-color:var(--pink)}
+.field-input[aria-invalid="true"]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
 .field-toggle{position:absolute;right:2px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--muted);border-radius:50%}
 .field-toggle:hover{color:var(--pink)}
 .field-toggle svg{width:20px;height:20px;stroke-width:1.5}
+.field-toggle .slash{opacity:0;transition:opacity .2s}
+.field-toggle.is-visible .slash{opacity:1}
 .field-toggle.is-visible{color:var(--pink)}
 
 .account-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
@@ -25,7 +27,14 @@
 .check input{width:18px;height:18px;margin:0;accent-color:var(--color-cta)}
 .account-notice{margin:0;padding:12px 14px;border:1px dashed var(--pink);border-radius:6px;color:var(--cream);font:400 14px/1.6 var(--font-body)}
 .account-submit{width:100%}
-.account-switch{margin:22px 0 0;color:var(--muted);font:400 14px/1.6 var(--font-body)}
+.account-switch{display:grid;justify-items:center;gap:10px;margin:26px 0 0;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.account-switch-text{margin:0;color:var(--muted);font:400 14px/1.6 var(--font-body)}
+.account-create{width:100%}
+/* Mensagens e dicas dos campos */
+.field-error{display:flex;gap:8px;margin:8px 0 0;color:var(--pink);font:500 13px/1.5 var(--font-body)}
+.field-error::before{content:"!";flex:none;display:grid;place-items:center;width:16px;height:16px;margin-top:2px;border:1.5px solid currentColor;border-radius:50%;font:600 11px/1 var(--font-body)}
+.field-hint{margin:8px 0 0;color:var(--muted);font:400 13px/1.5 var(--font-body)}
+.field-hint:has(+ .field-error:not([hidden])){display:none}
 .account-home{margin-top:6px}
 
 @media(max-width:600px){
@@ -44,6 +53,11 @@
 .account-or{display:flex;align-items:center;gap:14px;margin:0;color:var(--muted);font:400 13px/1 var(--font-body)}
 .account-or::before,.account-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .account-title+.account-social{margin-top:24px}
+
+/* Passagem para a conta da loja (WooCommerce): botão, aviso e link com respiro entre si */
+.account-handoff .account-submit{margin-top:8px}
+.account-handoff .account-notice{margin-top:18px}
+.account-handoff .account-home{margin-top:22px}
 
 /* Minha conta */
 .account-data{margin:24px 0;border-top:1px solid var(--line)}

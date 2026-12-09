@@ -1,22 +1,38 @@
 // Dados centrais do site: configuração, autoras e livros (também usados pela página de produto).
 // Para cadastrar um livro novo, copie um item de INSOMNIA_CATALOG e preencha os campos; os campos
-// sem informação confirmada ficam como null e a página exibe "A confirmar". Veja o README.
+// sem informação confirmada ficam como null e a página não exibe a linha (a ficha só mostra dados confirmados). Veja o README.
 
 // Endereço definitivo do site (sem barra final). Enquanto estiver vazio, a página de produto não
 // emite os dados estruturados (BreadcrumbList e Book), que exigem URLs absolutas.
 window.INSOMNIA_SITE = Object.freeze({ url: '', name: 'Editora Insônia' });
 
+// Identificação do fornecedor e canais de atendimento. SÓ a Editora pode preencher estes campos (nada é inventado):
+// enquanto um campo for null, as páginas de política mostram "a informar pela Editora". Exigidos no comércio eletrônico
+// (Decreto 7.962/2013, art. 2º) e na LGPD (art. 9º e 41). politicasAprovadasEm: data ISO (AAAA-MM-DD) da aprovação
+// das políticas pela Editora; enquanto for null, as páginas se apresentam como minuta provisória.
+window.INSOMNIA_FORNECEDOR = Object.freeze({
+  razaoSocial: null,
+  cnpj: null,
+  endereco: null,
+  emailAtendimento: null,
+  horarioAtendimento: null,
+  encarregadoNome: null,
+  encarregadoContato: null,
+  politicasAprovadasEm: null
+});
+
 // Autoras: única fonte das biografias oficiais (home e página de produto leem daqui).
 // bio é uma lista de parágrafos, na ordem e com o texto fornecido pela editora.
-// Imagem (icon) é opcional; sem ela, as páginas usam o monograma da editora.
+// Imagem (icon) é opcional; sem ela, as páginas usam o monograma da editora. A arte da Júlia é a ilustração da capa
+// oficial de Não Descanse em Paz (sem o título); o enquadramento no arco é feito em styles.css (.author-emblem[data-author]).
 window.INSOMNIA_AUTHORS = Object.freeze({
   'julia-lopes': {
     name: 'Júlia Lopes',
     bio: [
       'Júlia Lopes descobriu cedo que inventar histórias era mais divertido do que viver a realidade. Afinal, ceifadores, demônios e vampiros só existem dentro das páginas. Aos onze anos, ela já escrevia fanfics de Supernatural com Dean Winchester e, até hoje, suas histórias têm alguma referência à série. Mais que tudo, ela ama um enemies to lovers, mocinhas malucas e cenários góticos.'
     ],
-    icon: null,
-    instagram: null
+    icon: { webp: 'assets/autoras/julia-lopes-capa-ilustracao.webp', src: 'assets/autoras/julia-lopes-capa-ilustracao.png', width: 632, height: 912 },
+    instagram: 'https://www.instagram.com/autorajulialopes/'
   },
   'raissa-sodre': {
     name: 'Raissa Sodré',
@@ -25,8 +41,8 @@ window.INSOMNIA_AUTHORS = Object.freeze({
       'Quando não está escrevendo, provavelmente irá encontrá-la ouvindo BTS, maratonando animes ou explorando o universo geek.',
       'Fã de um bom clichê, ela transforma situações simples em histórias que encantam os leitores pela leveza da narrativa e pela intensidade das emoções.'
     ],
-    icon: null,
-    instagram: null
+    icon: { webp: 'assets/autoras/raissa-sodre-ilustracao.webp', src: 'assets/autoras/raissa-sodre-ilustracao.png', width: 717, height: 912 },
+    instagram: 'https://www.instagram.com/raissasodreautora/'
   },
   'sabine-vecchi': {
     name: 'Sabine Vecchi',
@@ -61,11 +77,22 @@ window.INSOMNIA_PRESALE_GUIDE = Object.freeze({
   closing: 'Depois, é escolher um cantinho para ler e se preparar pra perder o sono junto com a IN!'
 });
 
-// Abertura oficial da pré-venda: 10/12/2026, às 10h de Brasília. Única configuração da data: a home, as páginas
-// de produto e os kits leem daqui. O prazo de envio (60 dias úteis) só conta a partir do encerramento, ainda não informado.
+// Abertura oficial da pré-venda: 10/12/2026, às 10h de Brasília. Única configuração da data NO SITE: a home, as páginas
+// de produto e os kits leem daqui. ATENÇÃO: a loja tem a sua própria data (INSONIA_LOJA_ABERTURA no wp-config.php, ver
+// docs/CONFIGURACAO-EXTERNA.md); as duas devem ser iguais. Quem libera a compra é o servidor, não esta data. O prazo de envio (60 dias úteis) só conta a partir do encerramento, ainda não informado.
 const PRESALE_OPENS_AT = '2026-12-10T10:00:00-03:00';
 
 const NDEP_SYNOPSIS = 'Cassandra Villani sabe melhor do que ninguém o quanto uma obsessão pode custar. Apaixonada por um colega desde o início da faculdade, ela acredita que finalmente terá sua chance quando ele se senta ao seu lado em uma festa de república. Mas o que deveria ser a realização de um desejo antigo se transforma em humilhação pública — e algo dentro dela se rompe.\n\nImpulsiva, ferida e tomada por um sentimento que não reconhece em si mesma, Cassandra reage. O ataque é rápido. A fuga, desesperada. E, na manhã seguinte, ela tenta se convencer de que o pior já passou.\n\nAfinal, os mortos não podem se levantar de suas sepulturas.\n\nMas ele pode.\n\nSong Hyuk está de volta, disposto a derramar sangue, e parece tão obcecado por Cassandra quanto ela um dia foi por ele. Num jogo de gato e rato, até onde vai o limite entre vingança e amor quando nenhum dos dois sabe diferenciar uma coisa da outra?';
+
+// Capa oficial de Não Descanse em Paz (assets/livros/). Usada pelo livro e pelos dois kits até a editora enviar as artes
+// próprias dos cards (ver README, "Artes dos cards"). A capa traz a frase "Quantas vidas você tem para perder?".
+const NDEP_COVER = Object.freeze({
+  src: 'assets/livros/nao-descanse-em-paz-capa-1750.webp',
+  srcset: 'assets/livros/nao-descanse-em-paz-capa-900.webp 900w, assets/livros/nao-descanse-em-paz-capa-1750.webp 1750w',
+  width: 1750,
+  height: 2527,
+  alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha. Sob o título, a frase “Quantas vidas você tem para perder?”.'
+});
 
 // Catálogo demo. Preços em centavos. listed: false tira o livro da grade, mas mantém a página.
 window.INSOMNIA_CATALOG = Object.freeze([
@@ -175,20 +202,15 @@ window.INSOMNIA_CATALOG = Object.freeze([
     synopsis: NDEP_SYNOPSIS,
     editions: ['kit-gumiho', 'kit-zumbi'],
     tone: { accent: '#f18bb0', glow: '#8f1530' },
-    images: [
-      {
-        src: 'assets/NDEP-CAPA.webp',
-        srcset: 'assets/NDEP-CAPA-900.webp 900w, assets/NDEP-CAPA.webp 1750w',
-        width: 1750,
-        height: 2527,
-        alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
-      }
-    ],
+    images: [NDEP_COVER],
     // Única fonte da data da pré-venda: usada pela página inicial e pela página do produto (ver PRESALE_OPENS_AT).
     preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
-    pages: null,
+    // Ficha técnica oficial (editora, 08/12/2026). Sem data de lançamento: a data da pré-venda vem de preSale.opensAt.
+    isbn: '978-65-02-02418-8',
+    pages: '558',
+    size: '16 × 23 cm',
+    language: 'Português',
     launch: null,
-    size: null,
     priceCents: null,
     priceIsExample: false,
     purchasableInDemo: false,
@@ -221,7 +243,7 @@ window.INSOMNIA_CATALOG = Object.freeze([
       edition: 'Edição de Luxo',
       frame: 'luxo',
       perks: [
-      '2 pôsteres',
+      '2 pôsteres A3',
       '3 cards A6',
       '5 cartas de tarô personalizadas',
       '1 photocard Hyuk',
@@ -234,18 +256,12 @@ window.INSOMNIA_CATALOG = Object.freeze([
     },
     binding: 'Capa dura',
     edge: 'Pintura trilateral',
+    language: 'Português',
+    // Páginas, dimensões e ISBN desta edição: sem confirmação da editora (ver docs/FICHAS-TECNICAS.md). Não copie os do livro.
     tone: { accent: '#d9a441', glow: '#5a1030' },
-    images: [
-      {
-        src: 'assets/NDEP-CAPA.webp',
-        srcset: 'assets/NDEP-CAPA-900.webp 900w, assets/NDEP-CAPA.webp 1750w',
-        width: 1750,
-        height: 2527,
-        alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
-      }
-    ],
-    // Mesma data do livro (PRESALE_OPENS_AT). A contagem não habilita compra: vendas só abrem com a integração e a autorização da editora:
-    // sem preço e com purchasableInDemo: false, a página não oferece compra.
+    images: [NDEP_COVER],
+    // Mesma data do livro (PRESALE_OPENS_AT). A data NÃO habilita compra: o botão só vira link quando a loja (WooCommerce) confirma
+    // a abertura (loja.js). priceCents fica null de propósito: o preço vem da loja. O produto da loja deve ter este mesmo slug.
     preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
     pages: null,
     launch: null,
@@ -282,7 +298,7 @@ window.INSOMNIA_CATALOG = Object.freeze([
       edition: 'Edição Brochura',
       frame: 'brochura',
       perks: [
-      '1 pôster',
+      '1 pôster A3',
       '3 cards A6',
       'Photocard Hyuk',
       'Marcador ilustrado frente e verso'
@@ -290,18 +306,12 @@ window.INSOMNIA_CATALOG = Object.freeze([
     },
     binding: 'Capa brochura',
     edge: 'Sem pintura',
+    language: 'Português',
+    // Páginas, dimensões e ISBN desta edição: sem confirmação da editora (ver docs/FICHAS-TECNICAS.md). Não copie os do livro.
     tone: { accent: '#f18bb0', glow: '#8f1530' },
-    images: [
-      {
-        src: 'assets/NDEP-CAPA.webp',
-        srcset: 'assets/NDEP-CAPA-900.webp 900w, assets/NDEP-CAPA.webp 1750w',
-        width: 1750,
-        height: 2527,
-        alt: 'Capa de Não Descanse em Paz, de Júlia Lopes: uma mulher sentada sobre uma lápide acende um isqueiro em uma floresta vermelha.'
-      }
-    ],
-    // Mesma data do livro (PRESALE_OPENS_AT). A contagem não habilita compra: vendas só abrem com a integração e a autorização da editora:
-    // sem preço e com purchasableInDemo: false, a página não oferece compra.
+    images: [NDEP_COVER],
+    // Mesma data do livro (PRESALE_OPENS_AT). A data NÃO habilita compra: o botão só vira link quando a loja (WooCommerce) confirma
+    // a abertura (loja.js). priceCents fica null de propósito: o preço vem da loja. O produto da loja deve ter este mesmo slug.
     preSale: { opensAt: PRESALE_OPENS_AT, timeConfirmed: true },
     pages: null,
     launch: null,

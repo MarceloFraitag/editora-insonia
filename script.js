@@ -3,8 +3,11 @@
   'use strict';
 
   const allProducts = Array.isArray(window.INSOMNIA_CATALOG) ? window.INSOMNIA_CATALOG : [];
-  // A grade do catálogo mostra só os livros listados; os demais (listed: false) têm página própria.
-  const catalog = allProducts.filter((product) => product.listed !== false);
+  const loja = window.InsoniaLoja;
+  // A grade do catálogo mostra só os livros listados; os demais (listed: false) têm página própria. Os itens de pré-venda
+  // (livro e kits) entram na grade quando a loja confirma que a compra está aberta (InsoniaLoja, loja.js).
+  const listedNow = () => allProducts.filter((product) => product.listed !== false || (product.preSale && loja?.state.canBuy === true));
+  let catalog = listedNow();
   const byId = new Map(allProducts.map((product) => [product.id, product]));
   const productUrl = (product) => `produto.html?livro=${encodeURIComponent(product.slug)}`;
   // Chave da V5 para manter os dados salvos
@@ -97,20 +100,25 @@
 
   function productCard(product) {
     const isFavorite = state.favorites.includes(product.id);
-    const price = product.priceCents === null
+    // Preço: o do catálogo demonstrativo ou, na pré-venda aberta, o que a loja informa (só exibição; quem cobra é o pedido no servidor).
+    const shopPrice = loja?.state.products?.[product.slug]?.priceCents ?? null;
+    const priceCents = product.priceCents ?? shopPrice;
+    const price = priceCents === null
       ? `<div class="product-price pending">Preço a confirmar</div>`
-      : `<div class="product-price">${formatPrice(product.priceCents)}${product.priceIsExample ? '<small>Preço ilustrativo</small>' : ''}</div>`;
+      : `<div class="product-price">${formatPrice(priceCents)}${product.priceIsExample ? '<small>Preço ilustrativo</small>' : ''}</div>`;
+    const tag = product.purchasableInDemo ? 'Sacola demonstrativa'
+      : product.preSale ? (loja?.state.canBuy ? 'Pré-venda aberta' : 'Pré-venda em breve') : 'Aguardando chegada';
     const buy = product.purchasableInDemo
       ? `<button class="button button-primary" type="button" data-action="add" data-id="${escape(product.id)}">Adicionar à sacola <span aria-hidden="true">↗</span></button>`
       : '';
     const detailsClass = buy ? 'details-button' : 'button button-outline';
     return `<article class="product-card">
       <div class="product-art">
-        <span class="product-tag ${product.purchasableInDemo ? 'product-tag--demo' : ''}">${product.purchasableInDemo ? 'Sacola demonstrativa' : 'Aguardando chegada'}</span>
+        <span class="product-tag ${product.purchasableInDemo ? 'product-tag--demo' : ''}">${tag}</span>
         <button class="product-favorite ${isFavorite ? 'is-saved' : ''}" type="button" data-action="favorite" data-id="${escape(product.id)}" aria-label="${isFavorite ? 'Remover' : 'Adicionar'} ${escape(product.title)} ${isFavorite ? 'dos' : 'aos'} favoritos" aria-pressed="${isFavorite}">${isFavorite ? '♥' : '♡'}</button>
         <div>${coverMarkup(product)}</div>
       </div>
-      <div class="product-content"><p class="product-series">${escape(product.series)} · ${escape(product.volume)}</p>
+      <div class="product-content"><p class="product-series">${escape([product.series || product.kit?.edition, product.volume].filter(Boolean).join(' · '))}</p>
         <h3><a class="product-title-link" href="${productUrl(product)}">${escape(product.title)}</a></h3><p class="product-author editorial-name">${escape(product.author)}</p>
         <div class="product-meta-row">${price}<span class="product-meta-note">Livro físico</span></div>
         <div class="product-actions${buy ? '' : ' product-actions--single'}">${buy}<button class="${detailsClass}" type="button" data-action="details" data-id="${escape(product.id)}" aria-label="Ver ficha de ${escape(product.title)}" aria-haspopup="dialog">${buy ? 'Ficha' : 'Ver ficha'} <span aria-hidden="true">↗</span></button></div>
@@ -123,6 +131,7 @@
     if (!grid) return;
     const search = normalize(state.search.trim());
     // Os favoritos incluem livros fora da grade, como o próximo lançamento.
+    catalog = listedNow();
     const source = state.filter === 'favoritos' ? allProducts : catalog;
     const filtered = source.filter((product) => {
       const filterOk = state.filter === 'todos' ||
@@ -424,4 +433,8 @@
   if (grid && new URLSearchParams(location.search).get('filtro') === 'favoritos') state.filter = 'favoritos';
   renderHeader();
   renderProducts();
+  // Pré-venda aberta (confirmada pela loja): o catálogo oculto passa a aparecer, com o livro e os kits.
+  const revealCatalog = () => { const section = document.querySelector('[data-reveal-when-open]'); if (section && loja?.state.canBuy === true) section.hidden = false; };
+  window.addEventListener('insonia:loja', () => { revealCatalog(); renderProducts(); });
+  revealCatalog();
 })();

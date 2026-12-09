@@ -129,11 +129,63 @@
       </div>`;
   }
 
+  // Estado de compra de um item em pré-venda, a partir do que a loja confirma (InsoniaLoja, loja.js). Nada é liberado
+  // pelo relógio do aparelho: só a resposta do servidor da loja abre a compra.
+  /**
+   * @param {object} item Produto de catalog.js (o slug precisa existir também na loja).
+   * @returns {{kind:'open'|'closed'|'scheduled'|'unavailable', text:string, state:string, url?:string, button?:string}}
+   *   'open' só com loja conectada, venda aberta e produto comprável; 'closed' = esgotado/indisponível; 'scheduled' = antes da abertura;
+   *   'unavailable' = data chegou, mas a loja não liberou ou não respondeu.
+   */
+  function saleStateOf(item) {
+    const loja = window.InsoniaLoja;
+    const shop = loja?.state;
+    const offer = shop?.products?.[item.slug];
+    if (shop?.canBuy && offer?.purchasable && offer.buyUrl) {
+      return { kind: 'open', text: 'Pré-venda aberta. A compra é concluída na loja, com pagamento e entrega calculados no pedido.', state: 'available', url: offer.buyUrl, priceCents: offer.priceCents };
+    }
+    if (shop?.canBuy && offer && !offer.purchasable) {
+      return { kind: 'closed', text: offer.inStock === false ? 'Esgotado no momento.' : 'Indisponível no momento.', state: 'soon', button: offer.inStock === false ? 'Esgotado' : 'Indisponível no momento' };
+    }
+    if (shop?.phase === 'scheduled') {
+      const when = loja.formatOpening({ year: true });
+      return { kind: 'scheduled', text: when ? `As compras abrem em ${when}.` : 'As compras ainda não abriram.', state: 'soon', button: when ? `Compra a partir de ${when.replace(', às ', ' às ')}` : 'Compra ainda indisponível' };
+    }
+    return { kind: 'unavailable', text: 'A data de abertura chegou, mas as compras por este site ainda não estão liberadas.', state: 'soon', button: 'Compra indisponível no momento' };
+  }
+
+  /** Texto e estado de disponibilidade do item (demonstração, pré-venda conforme a loja, ou aguardando chegada). */
   function availabilityOf(item) {
     if (item.purchasableInDemo) return { text: 'Disponível na sacola demonstrativa.', state: 'available' };
-    // A contagem regressiva não habilita compra: enquanto não houver integração e autorização, a página só informa.
-    if (item.preSale) return { text: 'Compra indisponível nesta prévia. Valor e abertura das vendas a confirmar pela editora.', state: 'soon' };
+    if (item.preSale) return saleStateOf(item);
     return { text: 'Aguardando chegada. Preço, estoque e disponibilidade aguardam confirmação da editora.', state: 'soon' };
+  }
+
+  // Botão principal: link para a loja só com compra confirmada; nos demais estados, botão desativado com o motivo.
+  function primaryActionMarkup(item) {
+    const sale = saleStateOf(item);
+    if (sale.kind === 'open') return `<a class="button button-primary product-buy-button" href="${escape(sale.url)}" data-buy-primary>Comprar <span aria-hidden="true">↗</span></a>`;
+    return `<button class="button button-primary product-buy-button" type="button" disabled data-buy-primary>${escape(sale.button)}</button>`;
+  }
+
+  // Atualiza preço, aviso e botão quando o estado da loja muda (sem recriar o resto da página).
+  function refreshBuy(item) {
+    const area = root.querySelector('.product-buy');
+    if (!area || item.purchasableInDemo || !item.preSale) return;
+    const sale = saleStateOf(item);
+    const price = area.querySelector('.product-price');
+    const cents = item.priceCents ?? sale.priceCents ?? null;
+    if (price) {
+      price.textContent = cents === null ? 'A confirmar' : store.formatPrice(cents);
+      price.classList.toggle('is-pending', cents === null);
+    }
+    const note = area.querySelector('.product-availability');
+    if (note) {
+      note.className = `product-availability is-${sale.state}`;
+      note.lastChild.textContent = sale.text;
+    }
+    const current = area.querySelector('[data-buy-primary]');
+    if (current) current.outerHTML = primaryActionMarkup(item);
   }
 
   function presaleMarkup(item) {
@@ -185,12 +237,14 @@
 
   function buyMarkup(item) {
     const availability = availabilityOf(item);
-    const hasPrice = item.priceCents !== null && item.priceCents !== undefined;
+    const shopCents = item.preSale ? saleStateOf(item).priceCents ?? null : null;
+    const shownCents = item.priceCents ?? shopCents;
+    const hasPrice = shownCents !== null && shownCents !== undefined;
     const price = hasPrice
-      ? `<strong class="product-price">${escape(store.formatPrice(item.priceCents))}</strong>${item.priceIsExample ? '<small class="product-price-note">Preço ilustrativo</small>' : ''}`
+      ? `<strong class="product-price">${escape(store.formatPrice(shownCents))}</strong>${item.priceIsExample ? '<small class="product-price-note">Preço ilustrativo</small>' : ''}`
       : '<strong class="product-price is-pending">A confirmar</strong>';
     // Só purchasableInDemo com preço recebe botão ativo.
-    const canBuy = item.purchasableInDemo && hasPrice;
+    const canBuy = item.purchasableInDemo && item.priceCents !== null && item.priceCents !== undefined;
     const purchase = canBuy ? `
         <div class="quantity-controls product-quantity" role="group" aria-label="Quantidade de ${escape(item.title)}">
           <button type="button" data-qty="-1" aria-label="Diminuir quantidade">−</button>
@@ -198,7 +252,8 @@
           <button type="button" data-qty="1" aria-label="Aumentar quantidade">+</button>
         </div>
         <button class="button button-primary product-buy-button" type="button" data-add-to-cart>Adicionar à sacola <span aria-hidden="true">↗</span></button>`
-      : `<button class="button button-primary product-buy-button" type="button" disabled>${item.preSale ? 'Compra indisponível nesta prévia' : 'Indisponível no momento'}</button>`;
+      : item.preSale ? primaryActionMarkup(item)
+      : '<button class="button button-primary product-buy-button" type="button" disabled data-buy-primary>Indisponível no momento</button>';
     return `
       <div class="product-buy">
         <div class="product-price-row"><span class="product-price-label">${item.kit ? 'Valor sem frete' : 'Preço'}</span>${price}</div>
@@ -263,10 +318,11 @@
       : `<p class="pending-note">A sinopse oficial completa será divulgada pela editora.</p>${tropes}`;
   }
 
-  function emblemMarkup(author) {
+  // data-author liga o emblema ao enquadramento individual de styles.css (.author-emblem[data-author="..."]).
+  function emblemMarkup(author, authorId) {
     if (author?.icon) {
       const { webp, src, width, height } = author.icon;
-      return `<span class="author-emblem"><picture>${webp ? `<source srcset="${escape(webp)}" type="image/webp">` : ''}<img src="${escape(src)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"></picture></span>`;
+      return `<span class="author-emblem"${authorId ? ` data-author="${escape(authorId)}"` : ''}><picture>${webp ? `<source srcset="${escape(webp)}" type="image/webp">` : ''}<img src="${escape(src)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"></picture></span>`;
     }
     return '<span class="author-emblem is-placeholder"></span>';
   }
@@ -277,7 +333,7 @@
     const others = products.filter((other) => other.authorId === item.authorId && other.id !== item.id && other.listed !== false);
     return `
       <div class="product-author-box">
-        <span class="author-frame" aria-hidden="true">${emblemMarkup(author)}</span>
+        <span class="author-frame" aria-hidden="true">${emblemMarkup(author, item.authorId)}</span>
         <div class="product-author-text">
           <h3 class="product-subtitle">${escape(name)}</h3>
           ${author?.bio?.length ? [].concat(author.bio).map((text) => `<p>${escape(text)}</p>`).join('') : '<p class="pending-note">Biografia oficial em breve.</p>'}
@@ -291,40 +347,37 @@
       </div>`;
   }
 
+  // "10/12/2026 às 10h", sempre no horário de Brasília (independe do fuso e do relógio do aparelho).
+  function preSaleLabel(item) {
+    const opens = Date.parse(item.preSale?.opensAt);
+    if (!Number.isFinite(opens) || item.preSale?.timeConfirmed === false) return null;
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(opens)).map((part) => [part.type, part.value]));
+    const time = parts.minute === '00' ? `${Number(parts.hour)}h` : `${Number(parts.hour)}h${parts.minute}`;
+    return `${parts.day}/${parts.month}/${parts.year} às ${time}`;
+  }
+
+  // Ficha técnica: só entram as linhas com dado confirmado em catalog.js (nada de "A confirmar" em linha vazia).
+  // As pendências de cada edição estão em docs/FICHAS-TECNICAS.md.
   function specsMarkup(item) {
     const known = (value) => (value === null || value === undefined || value === '' ? null : value);
     const rows = [
+      ['Título', item.kit?.bookTitle || item.title],
+      ['Edição', known(item.kit?.edition)],
       ['Autora', item.author],
       ['Editora', site.name],
       ['Gêneros', genresOf(item).join(', ') || null],
       ['ISBN', known(item.isbn)],
       ['Número de páginas', known(item.pages)],
-      ['Formato', 'Livro físico'],
+      ['Formato', item.kit ? 'Kit com livro físico e brindes' : 'Livro físico'],
       ['Dimensões', known(item.size)],
       ['Acabamento', known(item.binding)],
-      ...(item.edge ? [['Corte', item.edge]] : []),
+      ['Corte', known(item.edge)],
       ['Idioma', known(item.language)],
-      ['Data de lançamento', known(item.launch)]
-    ];
-    return `<dl class="spec-list">${rows.map(([name, value]) => `<div class="spec-row"><dt>${name}</dt><dd${value ? '' : ' class="spec-pending"'}>${value ? escape(value) : 'A confirmar'}</dd></div>`).join('')}</dl>`;
-  }
-
-  function relatedMarkup(item) {
-    const others = products.filter((other) => other.id !== item.id && other.listed !== false);
-    if (!others.length) return '';
-    return `
-      <section class="product-related" aria-labelledby="related-title">
-        <h2 class="product-section-title" id="related-title">Outros livros</h2>
-        <ul class="related-grid">${others.map((other) => {
-          const image = other.images?.[0];
-          return `<li><a class="related-card" href="${productUrl(other)}">
-            <span class="related-art">${image ? `<img src="${escape(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">` : ''}</span>
-            <span class="related-title">${escape(other.title)}</span>
-            <span class="related-author editorial-name">${escape(other.author)}</span>
-            <span class="related-note">${other.priceCents === null ? 'Preço a confirmar' : escape(store.formatPrice(other.priceCents))}</span>
-          </a></li>`;
-        }).join('')}</ul>
-      </section>`;
+      ['Pré-venda', preSaleLabel(item)],
+      ['Data de lançamento', item.preSale ? null : known(item.launch)]
+    ].filter(([, value]) => value);
+    return `<dl class="spec-list">${rows.map(([name, value]) => `<div class="spec-row"><dt>${name}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
   }
 
   function tabsMarkup(item) {
@@ -478,7 +531,6 @@
         ${featuresMarkup(item)}
         ${tabsMarkup(item)}
         ${item.preSale ? '<section class="product-presale-guide" id="como-funciona-pre-venda" data-presale-guide></section>' : ''}
-        ${relatedMarkup(item)}
       </article>`;
 
     const page = root.querySelector('.product-page');
@@ -486,7 +538,8 @@
     if (item.tone?.accent) page.style.setProperty('--product-accent', item.tone.accent);
     if (item.tone?.glow) page.style.setProperty('--product-glow', item.tone.glow);
 
-    window.InsoniaFrete?.mount(root.querySelector('[data-shipping-mount]'));
+    window.InsoniaFrete?.mount(root.querySelector('[data-shipping-mount]'), { slug: item.slug });
+    window.addEventListener('insonia:loja', () => refreshBuy(item));
     window.InsoniaPreVenda?.mount(root.querySelector('[data-presale-guide]'));
     setupGallery(item);
     setupTabs();
