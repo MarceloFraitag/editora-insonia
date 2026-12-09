@@ -9,3 +9,10 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Artes originais recebidas da equipe (sem otimizar): ficam só na máquina e não entram no que é publicado.
+# As versões otimizadas e usadas pelo site ficam em assets/.
+originais/
+
+# Capturas de tela e relatórios de revisão local
+revisao/

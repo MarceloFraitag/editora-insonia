@@ -1,6 +1,7 @@
 /* Autenticação da Área do leitor com Firebase Authentication (e-mail e senha, Google).
-   Camada isolada: o restante do site usa só window.InsoniaAuth. Na migração para WordPress/WooCommerce,
-   troque este arquivo por outro que exponha a mesma interface (veja docs/FIREBASE-AUTH.md).
+   CAMADA OPCIONAL E DESLIGADA: a conta de cliente definitiva é a do WooCommerce (docs/ARQUITETURA-COMERCIAL.md); com firebase-config.js
+   vazio este arquivo não faz nada e, com a loja conectada, conta.js nem usa estas telas. Não ligue junto com a conta da loja
+   (seriam dois cadastros). Camada isolada: o restante do site usa só window.InsoniaAuth (veja docs/FIREBASE-AUTH.md).
 
    O SDK é carregado sob demanda, e só se firebase-config.js estiver preenchido. Este código não guarda
    senhas nem usa localStorage/sessionStorage: a sessão é gerenciada pelo próprio Firebase (persistência

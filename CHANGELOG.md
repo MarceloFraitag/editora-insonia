@@ -1,5 +1,32 @@
 # Histórico
 
+## Consolidação final e preparação para operação comercial (08/12/2026)
+
+**Arquitetura:** WordPress + WooCommerce é a fonte única de contas, carrinho, checkout, pedidos e estoque; o site continua sendo a vitrine. Firebase fica desligado. Detalhes em `docs/ARQUITETURA-COMERCIAL.md`.
+
+- **Camada da loja** (`loja-config.js`, `loja.js`, `loja-ui.js`): estado público `scheduled`/`open`/`unavailable` vindo do servidor da loja, relógio do servidor, falha segura (sem resposta válida nada é liberado) e links só da mesma origem da API. Banner “Pré-venda aberta”, contagem, FAQ, botão de compra e frete leem o mesmo estado. O catálogo oculto reaparece sozinho quando a loja confirma a abertura (`data-reveal-when-open`).
+- **Plugin da loja** (`wordpress/mu-plugins/insonia-loja.php`, minuta 0.1.0): API de estado e de frete; bloqueio de carrinho e checkout no servidor; trava contra pedido duplicado; CORS restrito; cadastro com nome e confirmação de senha; confirmação de e-mail por link de uso único; recuperação de senha sem revelar se a conta existe. Executado em WordPress 7.2 + WooCommerce 11.3.1 locais (ver `docs/TESTES.md`).
+- **Produto:** botão de compra e disponibilidade dirigidos pelo estado da loja; preço vem da loja; frete consulta os métodos reais do WooCommerce, sem valores ou prazos inventados.
+- **Conta:** `conta.html` faz a passagem para a conta da loja (com avisos honestos se a loja não responde); sem loja, mantém as telas com aviso de “não configurado”. Cabeçalho aponta para a conta e o carrinho da loja quando conectada.
+- **Júlia Lopes:** emblema com a ilustração da capa oficial de *Não Descanse em Paz* (WebP + PNG); biografia em duas colunas no desktop e centralizada no celular; Instagram das autoras Júlia e Raissa.
+- **Ficha técnica:** montada por um único código; linhas sem dado confirmado não aparecem; kits não herdam ISBN/páginas/dimensões do livro; pôsteres dos kits em A3. `docs/FICHAS-TECNICAS.md`.
+- **Banners:** versão de celular opcional (`<picture>`), com especificação de tamanho e área segura no README; especificação das artes dos cards.
+- **FAQ:** respostas com variantes por estado da loja (antes da abertura, aberta, indisponível), com a data vinda do catálogo.
+- **Políticas:** cinco páginas completas e provisórias (Termos de Uso, Entrega, Trocas e Devoluções, Pagamento, Privacidade) com identificação do fornecedor em `INSOMNIA_FORNECEDOR` e campos “a informar/definir pela Editora”; substituem as páginas só com estrutura da atualização anterior. `docs/PENDENCIAS-ELENA.md`.
+- **Correções:** ícones `eye.svg`, `book.svg` e `spell-book.svg` criados (404 resolvidos); `}` solta de `styles.css` removida (o fundo da página ganhou um brilho discreto que a regra descartada nunca aplicou); `.gitignore` passa a ignorar `originais/` e `revisao/`; descrições de `index.html` e `conta.html` atualizadas.
+- **Documentação nova:** `docs/ARQUITETURA-COMERCIAL.md`, `docs/CONFIGURACAO-EXTERNA.md`, `docs/PENDENCIAS-ELENA.md`, `docs/FICHAS-TECNICAS.md`, `docs/SEGURANCA.md`, `docs/TESTES.md`; `docs/INTEGRACAO-WOOCOMMERCE.md` e `docs/FIREBASE-AUTH.md` atualizados.
+- **Não feito (depende de terceiros):** pagamento real/sandbox, frete real, entrega de e-mail, login com Google, hospedagem da loja, preços e estoque, dados do fornecedor, aprovação jurídica das políticas.
+
+## Atualizações da Elena para a pré-venda (08/12/2026)
+
+- Banners oficiais da pré-venda (`banners.js`, `assets/banners/`): principal (“Pré-venda aberta”, só liberado a partir de `preSale.opensAt`), Kit Gumiho e Kit Zumbi, com carrossel por rolagem, setas e pontos. O destaque de Gargoyle Game e Sabine Vecchi saiu do hero; autora, catálogo e biografia seguem intactos.
+- Capa oficial atualizada de *Não Descanse em Paz* (`assets/livros/`) em todos os locais; tipografia (PNG transparente) e mockup do e-book organizados e otimizados em `assets/livros/`, sem uso no site por enquanto. Fundo roxo em `assets/fundos/`. Originais preservados em `originais/`.
+- Ficha técnica de *Não Descanse em Paz*: ISBN 978-65-02-02418-8, 558 páginas, 16 × 23 cm, português. “Data de lançamento” removida das páginas em pré-venda.
+- FAQ substituído pelo texto oficial, em acordeão acessível (`faq.js`).
+- Rodapé: grupo “Privacidade e Termos” (as páginas tinham só a estrutura; foram substituídas por minutas completas na consolidação acima), textos de 15/16/13 px e novo grid.
+- Área do leitor: botão “Criar conta” no login, validação com mensagens por campo, olho de senha sem `aria-pressed` duplicado.
+- Componente de seleção de frete (rádio com bolinha), ainda sem uso em tela.
+
 ## Ilustrações e Instagram das autoras
 
 - Ilustrações oficiais de Júlia Lopes e Raissa Sodré em `assets/autoras/` (originais, sem edição). Enquadramento individual por `--zoom`/`--ox`/`--oy` em `styles.css` (`.author-emblem[data-author]`).

@@ -86,6 +86,24 @@
 .shipping-results{margin-top:14px;padding:14px;border:1px dashed var(--line);border-radius:6px}
 .shipping-placeholder{margin:0;color:var(--muted);font:400 13px/1.6 var(--font-body)}
 .shipping-placeholder.is-error{color:var(--pink)}
+/* Opções de entrega (InsoniaFrete.renderOptions): círculo vazio = não selecionada; círculo com bolinha = selecionada.
+   O rádio nativo fica sobre o cartão (invisível) e recebe clique e foco; o indicador é desenhado em .ship-mark. */
+.ship-options{display:grid;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.ship-legend{padding:0;margin-bottom:10px;color:var(--cream);font:500 13px/1.4 var(--font-body)}
+.ship-option{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border:1px solid var(--control-line);border-radius:6px;background:transparent;cursor:pointer;transition:border-color .2s,background-color .2s}
+.ship-option:hover{border-color:var(--pink);background:var(--theme-hover)}
+.ship-radio{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ship-mark{position:relative;flex:none;width:24px;height:24px;border:2px solid var(--control-line);border-radius:50%;background:var(--theme-surface);transition:border-color .2s,box-shadow .2s}
+.ship-mark::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--pink);transform:scale(0);transition:transform .2s ease}
+.ship-body{display:grid;gap:2px;min-width:0;flex:1}
+.ship-name{color:var(--cream);font:500 15px/1.4 var(--font-body)}
+.ship-detail{color:var(--muted);font:400 13px/1.5 var(--font-body)}
+.ship-price{flex:none;color:var(--cream);font:500 15px/1.4 var(--font-body);font-variant-numeric:tabular-nums}
+.ship-option:has(.ship-radio:checked){border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,transparent);box-shadow:inset 0 0 0 1px var(--pink)}
+.ship-radio:checked~.ship-mark{border-color:var(--pink)}
+.ship-radio:checked~.ship-mark::after{transform:scale(1)}
+.ship-option:has(.ship-radio:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ship-option,.ship-mark,.ship-mark::after{transition:none}}
 
 /* Guia da pré-venda dentro da página de produto */
 .product-presale-guide{margin-top:clamp(52px,7vw,92px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-height) + 16px)}
@@ -154,33 +172,26 @@ a.edition-link:hover{border-color:var(--pink);background:var(--theme-hover)}
 .tab-panel .trope-list{margin:22px 0 0}
 
 /* Ficha técnica */
-.spec-list{margin:0;border-top:1px solid var(--line)}
-.spec-row{display:grid;grid-template-columns:minmax(120px,.4fr) 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font:400 14px/1.6 var(--font-body)}
-.spec-row dt{color:var(--muted)}
-.spec-row dd{margin:0}
-.spec-pending{color:var(--muted);font-style:normal;opacity:.85}
+.spec-list{margin:0;max-width:720px;border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:minmax(150px,.34fr) minmax(0,1fr);align-items:baseline;gap:6px 24px;padding:15px 2px;border-bottom:1px solid var(--line);font:400 15px/1.6 var(--font-body)}
+.spec-row dt{color:var(--muted);font-size:14px}
+.spec-row dd{margin:0;color:var(--cream);font-weight:500;overflow-wrap:anywhere}
 
 /* Sobre a autora */
-.product-author-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
-.product-author-box .author-frame{grid-area:auto;width:clamp(104px,14vw,136px)}
+/* Painel com a mesma moldura da biografia da home; o texto fica numa medida de leitura (≈62 caracteres) e o emblema
+   acompanha o topo do texto, sem sobrar espaço vazio ao redor. */
+.product-author-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:start;padding:clamp(24px,3.4vw,40px);border:1px solid var(--line);border-radius:8px;background:var(--theme-surface)}
+.product-author-box .author-frame{grid-area:auto;width:clamp(124px,15vw,164px)}
 .product-subtitle{margin:0 0 10px;font:400 clamp(22px,2.4vw,28px)/1.3 var(--font-heading)}
-.product-author-text p{margin:0 0 14px;color:var(--muted);font:400 15px/1.8 var(--font-body)}
+.product-author-text{max-width:62ch}
+.product-author-text p{margin:0 0 14px;color:var(--muted);font:400 16px/1.8 var(--font-body)}
 .product-author-text .author-credit{font-size:12px;opacity:.8}
 .product-author-links{display:flex;flex-wrap:wrap;gap:4px 22px}
 .product-minor-title{margin:18px 0 6px;font:500 13px/1.5 var(--font-body);color:var(--pink);letter-spacing:.03em}
 .author-books{margin:0;padding:0;list-style:none}
 
 /* Outros livros */
-.product-related{margin-top:clamp(52px,7vw,92px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
 .product-section-title{margin:0 0 24px;font:400 clamp(24px,2.6vw,32px)/1.25 var(--font-heading)}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px;margin:0;padding:0;list-style:none}
-.related-card{display:grid;grid-template-rows:auto;gap:4px;height:100%;padding:14px 14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface);transition:border-color .3s ease,background-color .3s ease}
-.related-card:hover{border-color:var(--pink);background:var(--theme-hover)}
-.related-art{display:grid;place-items:center;height:200px;margin-bottom:10px;border-radius:4px;background:#170b1c}
-.related-art img{display:block;width:auto;height:auto;max-width:78%;max-height:176px}
-.related-title{font:400 18px/1.35 var(--font-heading)}
-.related-author{color:var(--muted);font-size:14px}
-.related-note{margin-top:6px;color:var(--muted);font:400 13px/1.4 var(--font-body)}
 
 /* Produto inexistente */
 .product-not-found{min-height:46vh}
@@ -217,9 +228,11 @@ a.edition-link:hover{border-color:var(--pink);background:var(--theme-hover)}
   .shipping-field{flex-direction:column}
   .shipping-submit{width:100%}
   .tab{font-size:13px;padding-inline:4px}
-  .spec-row{grid-template-columns:minmax(0,1fr);gap:2px}
-  .product-author-box{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .spec-row{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:13px}
+  .product-author-box{grid-template-columns:minmax(0,1fr);justify-items:center;padding:26px 18px 28px;text-align:center}
+  .product-author-box .author-frame{width:min(44vw,150px)}
+  .product-author-text p{font-size:15px}
   .product-author-links,.author-books{justify-content:center}
   .lightbox{width:100vw;height:100dvh;border-radius:0;border:0}
 }
-@media(prefers-reduced-motion:reduce){.gallery-zoom,.gallery-thumb,.tab,.tab::after,.related-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.gallery-zoom,.gallery-thumb,.tab,.tab::after{transition:none}}

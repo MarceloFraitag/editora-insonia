@@ -136,7 +136,7 @@ a.text-link:hover,.text-link:hover{color:var(--pink);text-decoration:underline}
 .header-action .counter{position:absolute;top:3px;right:1px;min-width:16px;height:16px;padding-inline:4px;font-size:10px;line-height:1;pointer-events:none}
 .counter{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:50%;background:var(--color-highlight);color:var(--color-highlight-text);font:500 11px var(--font-body)}
 .menu-toggle{display:none}
-/* Abertura institucional: mensagem da editora e destaque de Gargoyle Game sobre o banner oficial.
+/* Abertura institucional: mensagem da editora sobre o banner estrelado oficial.
    A lanterna (efeitos.js) e as brasas entram por cima do fundo e por baixo do texto. */
 .hero{
   --cream:#fbf3f6;
@@ -161,7 +161,7 @@ a.text-link:hover,.text-link:hover{color:var(--pink);text-decoration:underline}
     linear-gradient(180deg,#14060a 0,transparent clamp(56px,9vw,120px)),
     linear-gradient(90deg,#160a1d73 0%,#160a1d2e 55%,transparent 100%),
     linear-gradient(180deg,#160a1d1f 0%,#160a1d38 60%,#160a1db3 100%),
-    url("assets/22.jpg") var(--hero-art-position,12% 14%) / cover no-repeat;
+    url("assets/fundos/fundo-institucional-roxo.jpg") var(--hero-art-position,12% 14%) / cover no-repeat;
 }
 .lanterna{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle var(--lr,330px) at var(--lx,36%) var(--ly,46%),rgba(255,180,222,.14) 0,rgba(255,150,210,.04) 34%,rgba(8,2,10,.5) 72%,rgba(5,1,7,.66) 100%)}
 @media(prefers-reduced-motion:reduce){.lanterna{background:radial-gradient(circle 330px at 36% 46%,transparent 40%,rgba(8,2,10,.4) 85%)}}
@@ -170,44 +170,32 @@ a.text-link:hover,.text-link:hover{color:var(--pink);text-decoration:underline}
   position:relative;
   z-index:2;
   display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
-  gap:clamp(30px,5vw,82px);
+  grid-template-columns:minmax(0,1fr);
   align-items:center;
   width:min(var(--content),calc(100% - 2 * var(--gutter)));
   margin:auto;
   padding-block:clamp(56px,7vw,100px);
 }
+.hero-copy{max-width:640px}
 .hero-copy h1{margin:0 0 22px;font-size:clamp(30px,4vw,54px);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;text-shadow:0 2px 24px #160a1d99}
 .hero-copy h1 em{color:var(--lavender)}
 .hero-description{max-width:44ch;margin:0 0 28px;color:var(--muted);font-size:clamp(15px,1.3vw,17px);line-height:1.8}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .hero-annotation{margin:22px 0 0;font:400 14px/1.5 var(--font-heading);color:var(--muted)}
-.hero-art{display:grid;justify-items:start;justify-content:center;gap:16px;margin:0;padding:8px 0 8px clamp(10px,2vw,29px)}
-.hero-book-link{display:grid;gap:9px;width:var(--hero-cover-width,clamp(167px,17vw,232px));max-width:100%;padding:0;border:0;background:none;text-align:start}
-.hero-book-link img{display:block;width:100%;height:auto;box-shadow:0 14px 33px -14px #000a;transition:box-shadow .2s}
-.hero-book-link:is(:hover,:focus-visible) img{box-shadow:0 14px 33px -12px #000c}
-.hero-book-action{justify-self:start;color:var(--cream);font:500 13px/1.35 var(--font-body);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.28em}
-.hero-book-link:is(:hover,:focus-visible) .hero-book-action{color:var(--pink)}
-.hero-campaign{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;gap:5px;color:var(--muted);font:13px/1.5 var(--font-body)}
-.hero-campaign-label{color:var(--pink);font:500 12px/1.4 var(--font-body);letter-spacing:.03em}
-.hero-campaign cite{color:var(--cream);font:400 clamp(19px,1.8vw,25px)/1.3 var(--font-heading)}
 @media(max-width:700px){
-  .hero-container{grid-template-columns:minmax(0,1fr);gap:28px}
   .hero{--hero-art-position:6% top}
-  .hero-art{--hero-cover-width:clamp(104px,30vw,140px);grid-template-columns:var(--hero-cover-width) minmax(0,1fr);justify-content:start;align-items:center;gap:20px;padding:24px 0 0;border-top:1px solid var(--line)}
   .hero-actions .button{min-height:48px}
   .hero-copy h1{font-size:clamp(28px,8vw,38px)}
   .hero-description{font-size:15px}
 }
-@media(min-width:701px) and (max-width:850px){.hero-art{--hero-cover-width:clamp(135px,22vw,174px)}}
 
-:is(.hero-copy h1,.launch h2,.section-intro h2,.manifesto-left h2,.manifesto-quote blockquote,.author-bio h3,.author-name,.info-tile h3,.faq-block h3,.product-content h3,.catalog-empty h3,.footer-quote,.drawer-header h2,.drawer-item h3,.cart-empty-state h3,.modal-product-info h2,.checkout-inner h2,.chat-head h2,.footer-links h3,.editorial-name){
+:is(.hero-copy h1,.launch h2,.section-intro h2,.manifesto-left h2,.manifesto-quote blockquote,.author-bio h3,.author-name,.info-tile h3,.faq-block h2,.product-content h3,.catalog-empty h3,.footer-quote,.drawer-header h2,.drawer-item h3,.cart-empty-state h3,.modal-product-info h2,.checkout-inner h2,.chat-head h2,.footer-links h3,.editorial-name){
   font-family:var(--font-heading);
   font-weight:400;
   font-style:normal;
   font-synthesis:none;
 }
-:is(.hero-copy h1,.section-intro h2,.manifesto-left h2,.faq-block h3,.footer-quote) em{font-weight:inherit;font-style:normal}
+:is(.hero-copy h1,.section-intro h2,.manifesto-left h2,.faq-block h2,.footer-quote) em{font-weight:inherit;font-style:normal}
 
 /* Próximo lançamento: a seção adota o vinho e o carmim da capa e mantém o restante do site intacto.
    Fica escura nos dois temas, como as demais superfícies de arte. */
@@ -274,9 +262,37 @@ a.text-link:hover,.text-link:hover{color:var(--pink);text-decoration:underline}
   .launch-date,.launch-status{margin-top:18px}
   .launch-timer{max-width:none}
 }
-}
 
 main{background:var(--atmosphere),var(--theme-page)}
+
+/* ===== Banners oficiais da pré-venda (banners.js) =====
+   As artes (1830 × 575) já têm texto e botão: nada é sobreposto e a proporção nunca é cortada.
+   A faixa rola na horizontal só dentro do quadro (scroll-snap), sem criar rolagem na página. */
+.presale-banners{padding-top:clamp(16px,2.4vw,32px)}
+.banners-frame{width:min(var(--content),calc(100% - 2 * var(--gutter)));margin-inline:auto;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#170b1c}
+.banners-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.banners-track::-webkit-scrollbar{display:none}
+.banner-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.banner-link{display:block}
+.banner-link img{display:block;width:100%;height:auto;aspect-ratio:1830/575;transition:filter .25s}
+.banner-link:hover img{filter:brightness(1.07)}
+/* Arte própria para celular (opcional): dentro de <picture> com <source media="(max-width:640px)">, a altura segue a proporção da arte de celular (ver README, "Banners da pré-venda"). Sem <picture>, nada muda. */
+@media(max-width:640px){.banner-link picture img{aspect-ratio:auto}}
+.banner-link:focus-visible{outline:3px solid var(--lime);outline-offset:-7px}
+.banners-controls{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:6px}
+.banner-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:var(--cream);transition:color .2s,border-color .2s,background-color .2s}
+.banner-arrow svg{width:20px;height:20px}
+.banner-arrow:hover{color:var(--pink);border-color:var(--line);background:var(--theme-hover)}
+.banner-dots{display:flex;align-items:center}
+.banner-dot{display:grid;place-items:center;width:32px;height:44px;padding:0;border:0;background:none}
+.banner-dot::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--control-line);transition:width .3s,background-color .3s}
+.banner-dot:hover::before{background:var(--pink)}
+.banner-dot[aria-current="true"]::before{width:26px;background:var(--pink)}
+@media(max-width:700px){
+  .presale-banners{padding-top:0}
+  .banners-frame{width:100%;border-inline:0;border-radius:0}
+}
+@media (prefers-reduced-motion: reduce){.banner-link img,.banner-dot::before,.banner-arrow{transition:none}}
 /* Catálogo */
 .catalog-section{padding-block:var(--section-space)}
 .section-intro{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:34px}
@@ -441,6 +457,16 @@ main{background:var(--atmosphere),var(--theme-page)}
 .author-instagram:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .author-bio .author-social+.author-bio-close{margin-top:20px}
 @media(prefers-reduced-motion:reduce){.author-instagram,.author-instagram svg.ext{transition:none}}
+/* Telas largas: nome e Instagram à esquerda, texto numa coluna de leitura à direita (a ordem do HTML não muda, então
+   leitores de tela e a navegação por teclado seguem a mesma sequência). O painel deixa de ter áreas vazias nas laterais. */
+@media(min-width:900px){
+  .author-bio-inner{grid-template-columns:minmax(230px,.7fr) minmax(0,62ch);column-gap:clamp(32px,5vw,72px);grid-template-rows:auto auto 1fr auto;align-content:start;align-items:start}
+  .author-bio-label{grid-column:1;grid-row:1}
+  .author-bio h3{grid-column:1;grid-row:2;margin-bottom:0;font-size:clamp(26px,2.5vw,32px)}
+  .author-bio p.author-social{grid-column:1;grid-row:3;margin-top:26px}
+  .author-bio-text{grid-column:2;grid-row:1/4;padding-left:clamp(28px,4vw,56px);border-left:1px solid var(--frame-line-soft)}
+  .author-bio-close{grid-column:2;grid-row:4;margin-top:26px;margin-left:clamp(28px,4vw,56px)}
+}
 /* Pré-lançamento do e-commerce */
 .info-section{padding-block:var(--section-space);background:var(--theme-surface);border-top:1px solid var(--line)}
 .section-intro.slim{margin-bottom:35px}.section-intro.slim h2{font-size:clamp(26px,3vw,38px)}
@@ -449,29 +475,48 @@ main{background:var(--atmosphere),var(--theme-page)}
 .info-tile>span{font:400 24px/1 var(--font-heading);color:var(--pink);font-synthesis:none}
 .info-tile h3{font-size:18px;line-height:1.35;margin:0 0 8px}
 .info-tile p{margin:0;color:var(--muted);font:13px/1.75 var(--font-body)}
+/* ===== Perguntas frequentes: acordeão por botões (faq.js) ===== */
 .faq-block{display:grid;grid-template-columns:.7fr 1.3fr;gap:65px;margin-top:84px;padding-top:45px;border-top:1px solid var(--line)}
-.faq-block h3{font-size:26px;letter-spacing:-.01em;line-height:1.35;font-weight:400;margin:0}
-.faq-block h3 em{color:var(--pink)}
-.faq-items details{border-bottom:1px solid var(--line)}
-.faq-items details:first-child{border-top:1px solid var(--line)}
-.faq-items summary{list-style:none;cursor:pointer;padding:20px 3px;display:flex;justify-content:space-between;align-items:center;gap:15px;font:15px var(--font-body)}
-.faq-items summary::-webkit-details-marker{display:none}
-.faq-items summary>span{font:24px var(--font-body);color:var(--pink);transition:transform .2s}
-.faq-items details[open] summary>span{transform:rotate(45deg)}
-.faq-items details p{color:var(--muted);font:13px/1.7 var(--font-body);margin:0 0 20px;padding-right:28px}
+.faq-intro h2{margin:0 0 14px;font-size:clamp(26px,3vw,34px);letter-spacing:-.01em;line-height:1.3;font-weight:400}
+.faq-intro h2 em{color:var(--pink)}
+.faq-intro p{margin:0;max-width:34ch;color:var(--muted);font:400 15px/1.7 var(--font-body)}
+.faq-items{border-top:1px solid var(--line)}
+.faq-item{position:relative;border-bottom:1px solid var(--line);transition:background-color .35s}
+.faq-item::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:2px;background:var(--pink);opacity:0;transition:opacity .35s}
+.faq-item.is-open{background:var(--theme-hover)}
+.faq-item.is-open::before{opacity:1}
+.faq-question{margin:0;font:inherit}
+.faq-trigger{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:18px 16px;border:0;background:none;color:var(--cream);font:500 16px/1.5 var(--font-body);text-align:start;transition:color .25s}
+.faq-trigger:hover{color:var(--pink)}
+.faq-trigger:focus-visible{outline-offset:-3px}
+/* Ícone único (mais ↔ menos): as duas barras ficam centralizadas no mesmo círculo; ao abrir, a barra vertical some. */
+.faq-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--control-line);border-radius:50%;color:var(--pink);transition:border-color .35s,background-color .35s}
+.faq-icon svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.faq-icon .v{transform-box:fill-box;transform-origin:center;transition:transform .35s ease,opacity .25s ease}
+.faq-trigger:hover .faq-icon,.faq-trigger[aria-expanded="true"] .faq-icon{border-color:var(--pink)}
+.faq-trigger[aria-expanded="true"] .faq-icon{background:var(--theme-panel)}
+.faq-trigger[aria-expanded="true"] .faq-icon .v{transform:scaleY(0);opacity:0}
+.faq-panel p{margin:0;padding:0 64px 22px 16px;color:var(--muted);font:400 15px/1.75 var(--font-body)}
+/* Sem JavaScript as respostas ficam visíveis. Com faq.js (.is-ready) elas recolhem com transição de altura,
+   e o visibility:hidden tira a resposta fechada do foco e da leitura por tecnologias assistivas. */
+.faq-items.is-ready .faq-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility 0s linear .4s}
+.faq-items.is-ready .faq-panel-inner{min-height:0;overflow:hidden}
+.faq-items.is-ready .faq-item.is-open .faq-panel{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+@media (prefers-reduced-motion: reduce){.faq-item,.faq-item::before,.faq-trigger,.faq-icon,.faq-icon .v,.faq-items.is-ready .faq-panel{transition:none}}
 /* Footer */
 .site-footer{background:var(--theme-panel);border-top:1px solid var(--line);position:relative;overflow:hidden}
-.footer-top{padding-top:63px;padding-bottom:54px;display:grid;grid-template-columns:1.25fr .65fr 1fr 1fr;gap:40px}
+.footer-top{padding-top:63px;padding-bottom:54px;display:grid;grid-template-columns:1.2fr .7fr 1fr 1fr .9fr;gap:clamp(28px,3vw,44px)}
 .footer-brand img{width:186px;height:125px;object-fit:contain;margin:-27px 0 -16px -20px}
 .footer-identity p{font-size:15px;color:var(--muted);line-height:1.65;margin:0}
-.footer-links{display:flex;flex-direction:column;gap:13px}
-.footer-links h3{margin:0 0 3px;font:400 14px/1.4 var(--font-heading);letter-spacing:0;color:var(--pink)}
-.footer-links a,.footer-links span{font:13px/1.5 var(--font-body);color:var(--muted)}
-.footer-links a:hover{color:var(--cream)}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.footer-links h3{margin:0 0 6px;font:400 16px/1.4 var(--font-heading);letter-spacing:0;color:var(--pink)}
+.footer-links a,.footer-links span{font:400 15px/1.5 var(--font-body);color:var(--muted)}
+.footer-links a{padding-block:2px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.3em;transition:color .2s,text-decoration-color .2s}
+.footer-links a:hover{color:var(--cream);text-decoration-color:var(--pink)}
 .footer-quote{position:relative;font-size:19px;line-height:1.45;letter-spacing:0;padding-top:17px}
 .footer-quote em{font-weight:400;color:var(--pink)}
 .footer-quote>span{position:absolute;right:12px;bottom:0;font-size:44px;color:var(--pink);opacity:.25}
-.footer-bottom{border-top:1px solid var(--line);padding-block:21px 28px;display:flex;align-items:center;justify-content:space-between;gap:15px;font:12px/1.45 var(--font-body);color:var(--muted)}
+.footer-bottom{border-top:1px solid var(--line);padding-block:21px 28px;display:flex;align-items:center;justify-content:space-between;gap:15px;font:13px/1.5 var(--font-body);color:var(--muted)}
 .footer-bottom a:hover{color:var(--pink)}
 .footer-phases{color:var(--pink);letter-spacing:5px;font-size:15px}
 .theme-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%}
@@ -540,7 +585,7 @@ main{background:var(--atmosphere),var(--theme-page)}
   .header-actions{gap:13px;margin-left:0}
   .main-nav{gap:19px;font-size:13px}
   .product-grid{gap:17px}
-  .footer-top{grid-template-columns:1.2fr .65fr 1fr;gap:24px}
+  .footer-top{grid-template-columns:1.3fr .8fr 1.1fr 1.1fr;gap:28px}
   .footer-quote{display:none}
 }
 /* O menu recolhe antes de a marca e os atalhos disputarem espaço com os links. */
@@ -565,6 +610,8 @@ main{background:var(--atmosphere),var(--theme-page)}
   .manifesto-right{min-height:310px}
   .info-grid{grid-template-columns:1fr}
   .faq-block{gap:26px}
+  .footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-identity{grid-column:1/-1}
 }
 /* Celular */
 @media(max-width:600px){
@@ -593,11 +640,13 @@ main{background:var(--atmosphere),var(--theme-page)}
   .manifesto-right{min-height:285px;padding:28px}
   .manifesto-quote blockquote{font-size:22px}
   .faq-block{grid-template-columns:1fr;margin-top:61px;padding-top:30px;gap:22px}
-  .faq-block h3{font-size:23px}
-  .footer-top{grid-template-columns:1fr 1fr;gap:29px;padding-top:45px;padding-bottom:40px}
+  .faq-trigger{min-height:60px;padding:16px 12px}
+  .faq-panel p{padding:0 16px 20px 12px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:45px;padding-bottom:40px}
   .footer-identity{grid-column:1/-1}
-  .footer-identity p{font-size:13px}
-  .footer-bottom{flex-wrap:wrap;font-size:12px;justify-content:space-between}
+  .footer-identity p{font-size:14px}
+  .footer-top>.footer-links:nth-child(4){grid-column:1/-1}
+  .footer-bottom{flex-wrap:wrap;font-size:13px;justify-content:space-between}
   .footer-phases{order:3;width:100%;text-align:center}
   .drawer-item{grid-template-columns:62px minmax(0,1fr);gap:12px}
   .drawer-item-art{width:62px;height:90px}
@@ -790,17 +839,7 @@ main{background:var(--atmosphere),var(--theme-page)}
 @keyframes respira{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
 /* ===== Perguntas ===== */
-.faq-items details{position:relative;transition:background .35s}
-.faq-items details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--pink);opacity:0;transition:opacity .35s}
-.faq-items details[open]{background:var(--theme-hover)}
-.faq-items details[open]::before{opacity:1}
-.faq-items summary{padding:22px 14px;font-size:15px;line-height:1.5;transition:color .25s}
-.faq-items summary:hover{color:var(--pink)}
-.faq-items summary>span{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--control-line);border-radius:50%;font:400 20px/1 var(--font-body);transition:transform .35s,border-color .35s,background .35s}
-.faq-items details[open] summary>span{background:var(--theme-panel);border-color:var(--pink)}
-.faq-items details p{padding:0 44px 4px 14px;font-size:15px;line-height:1.78}
 @media (prefers-reduced-motion: reduce){.authors-toggle,.authors-toggle::before,.authors-panel,.authors-panel-inner,.authors-toggle-icon,.author-bio,.author-bio-inner,.author-card-button,.author-more-icon,.author-more-icon .v{transition:none}}
-@media (prefers-reduced-motion: no-preference){.faq-items details[open] p{animation:revela .45s ease both}}
 @keyframes revela{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion: no-preference){.section-sigil{animation:gira 40s linear infinite}}
@@ -810,7 +849,6 @@ main{background:var(--atmosphere),var(--theme-page)}
   .info-tile{gap:14px;padding:20px 0}
   .info-tile>span{flex:none;font-size:24px}
   .info-tile p{font-size:14px}
-  .faq-items details p{padding-inline:14px}
 }
 
 /* Corvos que saem de trás das cartas */

@@ -2,6 +2,8 @@
 
 **Escopo de lançamento confirmado:** livros **físicos**. Não criar variações de e-book nem liberar vendas até validação da operação com a editora.
 
+> **Estado em 08/12/2026:** a decisão (WooCommerce como fonte única de contas, carrinho, checkout, pedidos e estoque), o plugin `wordpress/mu-plugins/insonia-loja.php`, o estado público da loja consumido pelo site e o que já foi validado estão em [ARQUITETURA-COMERCIAL.md](ARQUITETURA-COMERCIAL.md). O passo a passo externo (hospedagem, gateway, frete, e-mail) está em [CONFIGURACAO-EXTERNA.md](CONFIGURACAO-EXTERNA.md), os testes em [TESTES.md](TESTES.md) e as pendências da editora em [PENDENCIAS-ELENA.md](PENDENCIAS-ELENA.md). Este roteiro continua valendo como mapa do protótipo para o WooCommerce.
+
 ## 1. Estrutura proposta
 
 - **WordPress:** CMS e publicação de conteúdo editorial.
@@ -17,11 +19,13 @@
 | Cards de produto | Loop de produtos WooCommerce | Template de catálogo ou componentes de blocos |
 | Detalhes em modal | Página de produto WooCommerce | URL do produto e template personalizado com acessibilidade |
 | Favoritos locais | Recurso opcional | Manter local ou integrar solução confiável, se a editora aprovar |
-| Sacola `localStorage` | Carrinho WooCommerce | **Substituir**, não compartilhar estados paralelos |
+| Sacola `localStorage` | Carrinho WooCommerce | **Substituir**, não compartilhar estados paralelos. Com a loja conectada, o clique na sacola leva ao carrinho real (`loja-ui.js`); a sacola demonstrativa nunca roda junto |
 | Resumo de demonstração | Checkout WooCommerce | **Substituir**, com gateway, frete e pedidos reais |
 | Filtros/busca | Busca e taxonomias WP/Woo | Filtros do catálogo com URLs navegáveis |
 | Capas e cartas em assets | Biblioteca de mídia WP | Arquivos oficiais licenciados da editora |
 | Texto institucional | Páginas WordPress | Editor visual e campos configuráveis |
+| Conta do leitor (`conta.html`) | “Minha conta” do WooCommerce | O site só faz a passagem para a loja; sem segundo cadastro (Firebase desligado) |
+| Políticas (`politica-*.html`, `termos-de-uso.html`) | Páginas legais | Minutas no site estático; publicar a versão aprovada também na loja (checkout) |
 
 ## 3. Cadastro inicial de produtos
 
@@ -33,8 +37,8 @@ Validar para cada livro: nome, autor, gênero, descrição, ISBN/EAN (se dispon�
 
 ## 4. Fluxo de compra real
 
-1. Cliente abre a página do livro físico, confere descrição/edição e estoque.
-2. Adiciona o produto ao carrinho nativo do WooCommerce.
+1. Cliente abre a página do livro físico no site, confere descrição/edição e disponibilidade.
+2. Com a pré-venda aberta **pelo servidor**, o botão “Comprar” leva à loja e adiciona o produto ao carrinho nativo do WooCommerce.
 3. Informa CEP e endereço no checkout nativo (HTTPS), de acordo com o método de envio configurado.
 4. Seleciona uma opção real de envio e um meio de pagamento configurado.
 5. WooCommerce registra pedido/status e envia notificações conforme as configurações.
